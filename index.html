@@ -1626,6 +1626,8 @@
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 target.style.maxHeight = minPeek + 'px';
+                setTimeout(() => crachaApp.fitBadgeScale(false), 40);
+                setTimeout(() => crachaApp.fitBadgeScale(false), 340);
               });
             });
           } else if (prevActive && prevActive.style.maxHeight) {
