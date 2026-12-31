@@ -2347,17 +2347,17 @@
     .front-photo-frame { width: 28mm; height: 35mm; border-radius: ${styles.getPropertyValue('--box-radius')}; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa; }
     .front-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
     .front-info { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 1mm; margin-bottom: 2mm; transform: translateY(${styles.getPropertyValue('--front-text-y')}); }
-    .front-name { font-size: ${styles.getPropertyValue('--front-name-size')}; font-weight: 900; text-transform: uppercase; }
-    .front-role { font-size: ${styles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; }
-    .front-subrole { font-size: ${styles.getPropertyValue('--front-subrole-size')}; font-weight: 700; text-transform: uppercase; }
+    .front-name { font-size: ${styles.getPropertyValue('--front-name-size')}; font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+    .front-role { font-size: ${styles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+    .front-subrole { font-size: ${styles.getPropertyValue('--front-subrole-size')}; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
     .back-fields-wrapper { display: flex; flex-direction: column; gap: ${styles.getPropertyValue('--back-fields-gap')}; margin-top: ${styles.getPropertyValue('--back-top-space')}; width: 100%; }
     .badge-field { position: relative; z-index: 2; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; border-radius: ${styles.getPropertyValue('--box-radius')}; min-height: ${styles.getPropertyValue('--box-min-height')}; padding: 6px 4px 3px 4px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; }
     .badge-field .field-label { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 4px; font-size: 5.2pt; font-weight: bold; color: ${styles.getPropertyValue('--text-color-labels')}; text-transform: uppercase; white-space: nowrap; }
-    .badge-field .field-value { font-size: 7.2pt; font-weight: 900; text-transform: uppercase; width: 100%; }
+    .badge-field .field-value { font-size: 7.2pt; font-weight: 900; text-transform: uppercase; line-height: 1.15; width: 100%; }
     .badge-row-split { display: flex; gap: 2mm; width: 100%; position: relative; z-index: 2; }
     .badge-row-split .badge-field { flex: 1; }
     .back-footer-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 12mm; transform: translateY(${styles.getPropertyValue('--back-logo-y')}); }
-    .back-logo-subtitle { font-size: ${styles.getPropertyValue('--back-logo-text-size')}; font-weight: 800; color: ${styles.getPropertyValue('--text-color-back-logo')}; text-transform: uppercase; text-align: center; margin-top: ${styles.getPropertyValue('--back-logo-gap')}; }
+    .back-logo-subtitle { font-size: ${styles.getPropertyValue('--back-logo-text-size')}; font-weight: 800; color: ${styles.getPropertyValue('--text-color-back-logo')}; text-transform: uppercase; text-align: center; line-height: 1.1; max-width: 95%; margin-top: ${styles.getPropertyValue('--back-logo-gap')}; }
   </style>
 </head>
 <body>
