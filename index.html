@@ -2060,10 +2060,15 @@
             modal.addEventListener('click', () => { modal.style.display = 'none'; });
             modal.querySelector('#cracha-reset-cancel').addEventListener('click', () => { modal.style.display = 'none'; });
             modal.querySelector('#cracha-reset-confirm').addEventListener('click', () => {
+              window.__crachaResetting = true;
               try {
                 localStorage.removeItem('cracha_state_v1');
                 localStorage.removeItem('cracha_fullscreen');
               } catch (e) {}
+              root.querySelectorAll('input[id]:not([type="file"])').forEach((el) => {
+                if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
+                else el.value = el.defaultValue;
+              });
               location.reload();
             });
           }
@@ -3209,6 +3214,7 @@
         const panel = document.getElementById('cracha-panel-card');
 
         const saveState = () => {
+          if (window.__crachaResetting) return;
           try {
             const fields = {};
             root.querySelectorAll('input[id]:not([type="file"])').forEach((el) => {
