@@ -1318,21 +1318,36 @@
       white-space: nowrap;
     }
 
+    #cracha-app .modal-body {
+      position: relative;
+    }
+
     #cracha-app .popup-zoom-controls {
+      position: absolute !important;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 0 !important;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     #cracha-app .popup-zoom-controls.zoom-ui-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(-10px);
+      transform: translate(-50%, -10px);
     }
 
     #cracha-app .modal-scroll-wrapper {
+      flex: 1;
+      width: 100%;
       min-height: 100%;
       align-items: center;
       justify-content: center;
-      padding: 20px 0 40px 0;
+      padding: 16px;
+    }
+
+    #cracha-app .modal-badges-stage {
+      transform-origin: center center !important;
     }
 
     @media (max-width: 768px) {
