@@ -1368,14 +1368,21 @@
         -webkit-overflow-scrolling: touch;
       }
       #cracha-app .modal-scroll-wrapper {
-        align-items: safe center;
+        align-items: flex-start;
         justify-content: safe center;
-        padding: 64px 16px 32px;
+        padding: 68px 16px 40px;
       }
     }
 
     @media (max-width: 520px) {
       #cracha-app .btn-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      #cracha-app .topbar-title-prefix { display: none; }
+      #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn:not(.active) {
+        display: none;
+      }
+      #cracha-app .cracha-side-switch.side-open {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      }
     }
 
     #cracha-app .cracha-topbar-actions {
@@ -1442,7 +1449,7 @@
 
   <!-- BARRA SUPERIOR FIXA COM SELETOR DE LADO, ZOOM E MAXIMIZAR / MINIMIZAR -->
   <div class="cracha-topbar">
-    <span class="cracha-topbar-title" style="display:inline-flex;align-items:center;gap:7px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color);flex-shrink:0;"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"/><line x1="14.5" y1="10" x2="18.5" y2="10"/><line x1="14.5" y1="13.5" x2="18.5" y2="13.5"/></svg>Gerador de Crachá</span>
+    <span class="cracha-topbar-title" style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color);flex-shrink:0;"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"/><line x1="14.5" y1="10" x2="18.5" y2="10"/><line x1="14.5" y1="13.5" x2="18.5" y2="13.5"/></svg><span><span class="topbar-title-prefix">Gerador de </span>Crachá</span></span>
     <div class="cracha-topbar-actions">
       <div class="cracha-side-switch" role="group" aria-label="Mostrar lado do crachá">
         <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)" title="Ambos os lados" aria-label="Ambos os lados">
@@ -2045,6 +2052,12 @@
         },
 
         setViewSide: function(mode, btn) {
+          const sw = root.querySelector('.cracha-side-switch');
+          if (window.innerWidth <= 520 && sw && btn && btn.classList.contains('active') && !sw.classList.contains('side-open')) {
+            sw.classList.add('side-open');
+            return;
+          }
+          if (sw) sw.classList.remove('side-open');
           root.querySelectorAll('.cracha-side-btn').forEach(b => b.classList.remove('active'));
           if (btn) btn.classList.add('active');
           const display = document.getElementById('badges-display');
