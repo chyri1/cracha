@@ -159,20 +159,20 @@
     #cracha-app .diagonal-shape-top,
     #cracha-app .diagonal-shape-bottom {
       position: absolute;
-      left: -1px;
-      right: -1px;
-      width: calc(100% + 2px);
+      left: -2px;
+      right: -2px;
+      width: calc(100% + 4px);
       pointer-events: none;
       z-index: 1;
     }
 
     #cracha-app .diagonal-shape-top {
-      top: -1px;
+      top: -2px;
       height: 25mm;
     }
 
     #cracha-app .diagonal-shape-bottom {
-      bottom: -1px;
+      bottom: -2px;
       height: 25mm;
     }
 
@@ -1374,8 +1374,6 @@
     #cracha-app.cracha-fullscreen .badges-display {
       transform-origin: top center;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-      backface-visibility: hidden;
     }
 
     #cracha-app.cracha-fullscreen .preview-wrapper {
