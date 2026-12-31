@@ -592,6 +592,63 @@
 
     #cracha-app .tab-content.active {
       display: block;
+      animation: crachaTabFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes crachaTabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Alça / puxador deslizável no topo do painel */
+    #cracha-app .panel-card {
+      position: relative;
+      transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.25s ease;
+    }
+
+    #cracha-app .panel-drag-handle {
+      width: 100%;
+      padding: 9px 0 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      background: var(--m3-surface-low);
+      border-bottom: 1px solid color-mix(in srgb, var(--m3-outline) 22%, transparent);
+    }
+
+    #cracha-app .panel-drag-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--m3-on-surface-var) 38%, transparent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    #cracha-app .panel-drag-handle:hover .panel-drag-bar {
+      width: 58px;
+      background: var(--accent-color);
+    }
+
+    #cracha-app .panel-card.panel-collapsed > .tab-content.active {
+      max-height: 0 !important;
+      padding-top: 0;
+      padding-bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    #cracha-app .panel-card > .tab-content {
+      overflow-y: auto;
+      transition: max-height 0.2s ease, opacity 0.2s ease;
     }
 
     #cracha-app .sub-tab-content {
@@ -1104,7 +1161,10 @@
   </div>
 
   <!-- PARTE 2: PAINEL EM ABAS -->
-  <div class="panel-card">
+  <div class="panel-card" id="cracha-panel-card">
+    <div class="panel-drag-handle" id="cracha-panel-handle" title="Arraste para cima/baixo ou clique para recolher/expandir">
+      <div class="panel-drag-bar"></div>
+    </div>
 
     <!-- ABA 1: FRENTE -->
     <div class="tab-content active" id="tab-frente">
@@ -2107,6 +2167,70 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') crachaApp.closeZoomModal();
       });
+
+      // Alça deslizável do painel (mouse e touch) + clique rápido para recolher/expandir
+      (function setupPanelHandle() {
+        const panel = document.getElementById('cracha-panel-card');
+        const handle = document.getElementById('cracha-panel-handle');
+        if (!panel || !handle) return;
+
+        let isDragging = false;
+        let startY = 0;
+        let startHeight = 0;
+        let moved = false;
+
+        const getActiveTab = () => panel.querySelector(':scope > .tab-content.active');
+
+        const onStart = (clientY) => {
+          const active = getActiveTab();
+          if (!active) return;
+          isDragging = true;
+          moved = false;
+          startY = clientY;
+          startHeight = panel.classList.contains('panel-collapsed') ? 0 : active.getBoundingClientRect().height;
+          active.style.transition = 'none';
+        };
+
+        const onMove = (clientY) => {
+          if (!isDragging) return;
+          const active = getActiveTab();
+          if (!active) return;
+          const delta = clientY - startY;
+          if (Math.abs(delta) > 4) moved = true;
+          const next = Math.max(0, Math.min(window.innerHeight * 0.72, startHeight - delta));
+          if (next < 24) {
+            panel.classList.add('panel-collapsed');
+            active.style.maxHeight = '0px';
+          } else {
+            panel.classList.remove('panel-collapsed');
+            active.style.maxHeight = next + 'px';
+          }
+        };
+
+        const onEnd = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          const active = getActiveTab();
+          if (active) active.style.transition = '';
+          if (!moved) {
+            const willCollapse = !panel.classList.contains('panel-collapsed');
+            panel.classList.toggle('panel-collapsed', willCollapse);
+            if (active) active.style.maxHeight = willCollapse ? '0px' : '';
+          }
+        };
+
+        handle.addEventListener('mousedown', (e) => { onStart(e.clientY); e.preventDefault(); });
+        window.addEventListener('mousemove', (e) => onMove(e.clientY));
+        window.addEventListener('mouseup', onEnd);
+
+        handle.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) onStart(e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (isDragging && e.touches[0]) onMove(e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchend', onEnd);
+      })();
 
       // Download PNG
       document.getElementById('btn-download-img').addEventListener('click', () => {
