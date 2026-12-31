@@ -2385,8 +2385,25 @@
       document.getElementById('zlbl').textContent = Math.round(z * 100) + '%';
     }
     window.addEventListener('wheel', function(e) {
-      if (e.ctrlKey) { e.preventDefault(); setZ(z + (e.deltaY < 0 ? 0.12 : -0.12)); }
+      e.preventDefault();
+      setZ(z + (e.deltaY < 0 ? 0.12 : -0.12));
     }, { passive: false });
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setZ(z + 0.12); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setZ(z - 0.12); }
+    });
+    let pinchDist = null;
+    window.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const d = Math.hypot(dx, dy);
+        if (pinchDist !== null) setZ(z + (d - pinchDist) / 200);
+        pinchDist = d;
+      }
+    }, { passive: false });
+    window.addEventListener('touchend', function() { pinchDist = null; });
   <\/script>
 </body>
 </html>`;
