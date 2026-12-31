@@ -1358,7 +1358,9 @@
     }
 
     #cracha-app .badges-display.view-front-only .badge-container-back,
-    #cracha-app .badges-display.view-back-only .badge-container-front {
+    #cracha-app .badges-display.view-back-only .badge-container-front,
+    #cracha-app .modal-badges-stage.view-front-only .badge-container-back,
+    #cracha-app .modal-badges-stage.view-back-only .badge-container-front {
       display: none;
     }
 
@@ -2034,6 +2036,9 @@
           const mainStage = document.getElementById('badges-display');
           const modalStage = document.getElementById('modal-badges-stage');
           modalStage.innerHTML = mainStage.innerHTML;
+          modalStage.classList.remove('view-front-only', 'view-back-only');
+          if (mainStage.classList.contains('view-front-only')) modalStage.classList.add('view-front-only');
+          else if (mainStage.classList.contains('view-back-only')) modalStage.classList.add('view-back-only');
           document.getElementById('zoom-modal').classList.add('active');
           document.body.style.overflow = 'hidden';
           crachaApp.updateZoom();
