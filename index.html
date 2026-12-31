@@ -2783,8 +2783,15 @@
 
         const close = () => { modal.classList.remove('active'); activeInput = null; };
 
-        hEl.addEventListener('input', syncFromSliders);
-        sEl.addEventListener('input', syncFromSliders);
+        hEl.addEventListener('input', () => {
+          if (+lEl.value === 0 || +lEl.value === 100) lEl.value = 50;
+          if (+sEl.value === 0) sEl.value = 80;
+          syncFromSliders();
+        });
+        sEl.addEventListener('input', () => {
+          if (+lEl.value === 0 || +lEl.value === 100) lEl.value = 50;
+          syncFromSliders();
+        });
         lEl.addEventListener('input', syncFromSliders);
         hexEl.addEventListener('input', () => {
           if (/^#[0-9a-fA-F]{6}$/.test(hexEl.value)) {
