@@ -555,34 +555,39 @@
       font-weight: 700;
     }
 
-    /* SEGUNDA FILEIRA DE ABAS */
+    /* SEGUNDA FILEIRA DE ABAS (Liquid Glass) */
     #cracha-app .nav-tabs-sub {
       display: flex;
-      background: var(--m3-surface-low);
-      border-bottom: 1px solid color-mix(in srgb, var(--m3-outline) 30%, transparent);
-      padding: 6px 12px 12px;
-      gap: 6px;
+      background: rgba(246, 249, 253, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 9999px;
+      padding: 5px;
+      margin-bottom: 12px;
+      gap: 4px;
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)), inset 0 1px 0 #fff;
     }
 
     #cracha-app .sub-tab-btn {
       flex: 1;
-      padding: 7px 8px;
-      border: 1px solid color-mix(in srgb, var(--m3-outline) 50%, transparent);
+      padding: 8px 6px;
+      border: 1px solid transparent;
       border-radius: 9999px;
-      background: var(--m3-surface);
-      font-size: 0.74rem;
-      font-weight: 600;
+      background: transparent;
+      font-size: 0.73rem;
+      font-weight: 700;
       color: var(--m3-on-surface-var);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.25s cubic-bezier(0.34, 1.32, 0.64, 1);
       text-align: center;
     }
 
     #cracha-app .sub-tab-btn.active {
-      background: var(--m3-primary-container);
-      color: var(--m3-on-primary-container);
-      border-color: transparent;
-      font-weight: 700;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 20%, transparent), color-mix(in srgb, var(--accent-color) 9%, transparent));
+      color: var(--accent-color);
+      border-color: color-mix(in srgb, var(--accent-color) 24%, transparent);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent), inset 0 1px 0 rgba(255,255,255,0.8);
     }
 
     #cracha-app .tab-content {
@@ -719,28 +724,68 @@
       background: var(--m3-surface);
     }
 
+    #cracha-app .control-group input[type="file"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--m3-on-surface-var);
+      border: 1.5px dashed color-mix(in srgb, var(--accent-color) 34%, #c2c8d8);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #cracha-app .control-group input[type="file"]:hover {
+      border-color: var(--accent-color);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    #cracha-app .control-group input[type="file"]::file-selector-button {
+      border: none;
+      margin-right: 10px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--accent-color);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--accent-color) 28%, transparent);
+    }
+
     #cracha-app .control-group input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
+      height: 12px;
       border-radius: 9999px;
-      background: var(--m3-surface-high);
+      background: linear-gradient(
+        to right,
+        var(--accent-color) 0%,
+        var(--accent-color) var(--pct, 50%),
+        color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) var(--pct, 50%),
+        color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) 100%
+      );
       outline: none;
-      margin-top: 4px;
-      accent-color: var(--accent-color);
+      margin-top: 6px;
+      cursor: pointer;
     }
 
     #cracha-app .control-group input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
+      width: 6px;
+      height: 22px;
+      border-radius: 9999px;
       background: var(--accent-color);
       cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.18s cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    #cracha-app .control-group input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
     }
 
     #cracha-app .range-val {
@@ -1603,19 +1648,19 @@
     <nav class="bottom-nav" id="cracha-bottom-nav" role="tablist">
       <div class="bottom-nav-pill"></div>
       <button type="button" class="bottom-nav-btn active" data-tab-idx="1" onclick="crachaApp.switchMainTab('tab-frente', this, 1)">
-        <span class="ico">👤</span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>
         <span class="lbl">Frente</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab-idx="2" onclick="crachaApp.switchMainTab('tab-verso', this, 2)">
-        <span class="ico">📋</span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
         <span class="lbl">Verso</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab-idx="3" onclick="crachaApp.switchMainTab('tab-design', this, 3)">
-        <span class="ico">🎨</span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a5 5 0 0 0 5-5c0-5.5-4.5-10-10-10z"/></svg></span>
         <span class="lbl">Design</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab-idx="4" onclick="crachaApp.switchMainTab('tab-export', this, 4)">
-        <span class="ico">🖨️</span>
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
         <span class="lbl">Exportar</span>
       </button>
     </nav>
@@ -2320,6 +2365,19 @@
           };
           reader.readAsDataURL(file);
         }
+      });
+
+      // Sincroniza barra de progresso preenchida em todos os sliders M3
+      const syncSliderFill = (el) => {
+        const min = parseFloat(el.min || 0);
+        const max = parseFloat(el.max || 100);
+        const val = parseFloat(el.value || 0);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--pct', pct + '%');
+      };
+      root.querySelectorAll('input[type="range"]').forEach(r => {
+        syncSliderFill(r);
+        r.addEventListener('input', () => syncSliderFill(r));
       });
 
       // Fechar modal no ESC
