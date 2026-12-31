@@ -2010,8 +2010,8 @@
             return;
           }
           const topBarBottom = 68;
-          const panelRect = panel.getBoundingClientRect();
-          const availH = Math.max(180, panelRect.top - topBarBottom - 24);
+          const panelTop = window.innerHeight - 88 - panel.offsetHeight;
+          const availH = Math.max(160, panelTop - topBarBottom - 24);
           const availW = Math.max(240, window.innerWidth - 48);
           const isSingle = display.classList.contains('view-front-only') || display.classList.contains('view-back-only');
           const baseW = isSingle ? 210 : 445;
