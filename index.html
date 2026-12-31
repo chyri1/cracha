@@ -2981,7 +2981,19 @@
         const restoreState = () => {
           try {
             const raw = localStorage.getItem(KEY);
-            if (!raw) return;
+            if (!raw) {
+              // Evita que o navegador mantenha valores antigos de sliders/campos após reset
+              root.querySelectorAll('input[id]:not([type="file"])').forEach((el) => {
+                if (el.type === 'checkbox' || el.type === 'radio') {
+                  el.checked = el.defaultChecked;
+                  el.dispatchEvent(new Event('change', { bubbles: true }));
+                } else {
+                  el.value = el.defaultValue;
+                  el.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+              });
+              return;
+            }
             const state = JSON.parse(raw);
             if (state.fields) {
               Object.keys(state.fields).forEach((id) => {
