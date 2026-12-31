@@ -3247,29 +3247,45 @@
             const scope = clonedDoc.getElementById(targetEl.id) || clonedDoc;
             scope.querySelectorAll('svg.diagonal-shape-top, svg.diagonal-shape-bottom').forEach((svg) => {
               const isTop = svg.classList.contains('diagonal-shape-top');
-              const cloneSvg = svg.cloneNode(true);
-              cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-              cloneSvg.setAttribute('width', '204');
-              cloneSvg.setAttribute('height', '80');
-              cloneSvg.setAttribute('preserveAspectRatio', 'none');
-              const svgStr = new XMLSerializer().serializeToString(cloneSvg);
-              const div = clonedDoc.createElement('div');
-              div.style.position = 'absolute';
-              div.style.left = '-2px';
-              div.style.right = '-2px';
-              div.style.width = 'calc(100% + 4px)';
-              div.style.height = '25mm';
-              div.style.pointerEvents = 'none';
-              div.style.zIndex = '1';
-              div.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}")`;
-              div.style.backgroundSize = '100% 100%';
-              div.style.backgroundRepeat = 'no-repeat';
-              if (isTop) {
-                div.style.top = '-2px';
-              } else {
-                div.style.bottom = '-2px';
+              const path = svg.querySelector('path');
+              if (!path) return;
+              const d = path.getAttribute('d') || '';
+              const fill = path.getAttribute('fill') || '#3b50c9';
+              const stroke = path.getAttribute('stroke') || 'none';
+              const strokeWidth = parseFloat(path.getAttribute('stroke-width') || '1.5');
+              const c = clonedDoc.createElement('canvas');
+              const W = 816, H = 320, sx = 4, sy = 4;
+              c.width = W;
+              c.height = H;
+              const ctx = c.getContext('2d');
+              const nums = (d.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+              if (nums.length >= 8) {
+                ctx.beginPath();
+                ctx.moveTo(nums[0] * sx, nums[1] * sy);
+                for (let i = 2; i < nums.length; i += 2) {
+                  ctx.lineTo(nums[i] * sx, nums[i + 1] * sy);
+                }
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                if (stroke && stroke !== 'none') {
+                  ctx.strokeStyle = stroke;
+                  ctx.lineWidth = strokeWidth * sx;
+                  ctx.stroke();
+                }
               }
-              svg.parentNode.replaceChild(div, svg);
+              c.style.position = 'absolute';
+              c.style.left = '0';
+              c.style.width = '100%';
+              c.style.height = '25mm';
+              c.style.pointerEvents = 'none';
+              c.style.zIndex = '1';
+              if (isTop) {
+                c.style.top = '0';
+              } else {
+                c.style.top = 'calc(100% - 25mm)';
+              }
+              svg.parentNode.replaceChild(c, svg);
             });
           }
         });
