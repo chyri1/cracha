@@ -2321,8 +2321,8 @@
           crachaApp.openExportPreview(
             'Prévia SVG (Vetorial)',
             `<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;">
-               <img src="${fUrl}" alt="Frente SVG" style="max-height:300px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;">
-               <img src="${bUrl}" alt="Verso SVG" style="max-height:300px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;">
+               <iframe src="${fUrl}" title="Frente SVG" style="width:208px;height:328px;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;"></iframe>
+               <iframe src="${bUrl}" title="Verso SVG" style="width:208px;height:328px;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;"></iframe>
              </div>`,
             [
               { label: 'Baixar Frente', onClick: () => triggerDl(fUrl, 'cracha-frente.svg'), primary: false },
@@ -2342,7 +2342,7 @@
             modal.addEventListener('click', () => { modal.style.display = 'none'; });
           }
           modal.innerHTML = `
-            <div onclick="event.stopPropagation()" style="width:100%;max-width:560px;max-height:90vh;overflow:auto;background:rgba(255,255,255,0.96);backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border-radius:28px;border:1px solid rgba(255,255,255,0.95);box-shadow:0 22px 54px rgba(0,0,0,0.22);padding:22px;display:flex;flex-direction:column;gap:16px;font-family:inherit;">
+            <div onclick="event.stopPropagation()" class="cracha-ep-card" style="width:100%;max-width:600px;max-height:92vh;overflow:auto;background:rgba(255,255,255,0.96);backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border-radius:28px;border:1px solid rgba(255,255,255,0.95);box-shadow:0 22px 54px rgba(0,0,0,0.22);padding:22px;display:flex;flex-direction:column;gap:16px;font-family:inherit;">
               <div style="display:flex;align-items:center;justify-content:space-between;">
                 <span style="font-size:1rem;font-weight:700;color:var(--m3-on-surface);">${title}</span>
                 <button type="button" id="ep-close" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--m3-surface-mid);color:var(--m3-on-surface-var);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
@@ -3241,6 +3241,10 @@
           onclone: (clonedDoc) => {
             const clonedDisplay = clonedDoc.getElementById('badges-display');
             if (!clonedDisplay) return;
+            // Sempre exporta Frente e Verso no PNG, mesmo se apenas um lado estiver visível
+            clonedDisplay.classList.remove('view-front-only', 'view-back-only', 'side-animating');
+            clonedDisplay.style.transform = 'none';
+            clonedDisplay.querySelectorAll('.badge-container').forEach(c => c.style.display = 'flex');
             clonedDisplay.querySelectorAll('svg.diagonal-shape-top, svg.diagonal-shape-bottom').forEach((svg) => {
               const cloneSvg = svg.cloneNode(true);
               cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
