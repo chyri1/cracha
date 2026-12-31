@@ -2197,7 +2197,7 @@
           if (!active) return;
           const delta = clientY - startY;
           if (Math.abs(delta) > 4) moved = true;
-          const next = Math.max(0, Math.min(window.innerHeight * 0.72, startHeight - delta));
+          const next = Math.max(0, Math.min(window.innerHeight * 0.72, startHeight + delta));
           if (next < 24) {
             panel.classList.add('panel-collapsed');
             active.style.maxHeight = '0px';
