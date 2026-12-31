@@ -2896,7 +2896,8 @@
         };
 
         window.addEventListener('resize', () => crachaApp.fitBadgeScale(true));
-        setTimeout(() => crachaApp.fitBadgeScale(false), 120);
+        requestAnimationFrame(() => crachaApp.fitBadgeScale(true));
+        setTimeout(() => crachaApp.fitBadgeScale(true), 120);
 
         handle.addEventListener('mousedown', (e) => { onStart(e.clientY); e.preventDefault(); });
         window.addEventListener('mousemove', (e) => onMove(e.clientY));
