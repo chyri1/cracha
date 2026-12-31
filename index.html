@@ -1318,6 +1318,23 @@
       white-space: nowrap;
     }
 
+    #cracha-app .popup-zoom-controls {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #cracha-app .popup-zoom-controls.zoom-ui-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
+    #cracha-app .modal-scroll-wrapper {
+      min-height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 40px 0;
+    }
+
     @media (max-width: 768px) {
       #cracha-app .modal-overlay { padding: 0; }
       #cracha-app .modal-card {
@@ -2053,9 +2070,24 @@
           document.getElementById('zoom-modal').classList.add('active');
           document.body.style.overflow = 'hidden';
           crachaApp.updateZoom();
+          crachaApp.resetZoomUiTimer();
+        },
+
+        zoomUiTimer: null,
+        resetZoomUiTimer: function() {
+          const bar = root.querySelector('.popup-zoom-controls');
+          if (!bar) return;
+          bar.classList.remove('zoom-ui-hidden');
+          clearTimeout(crachaApp.zoomUiTimer);
+          crachaApp.zoomUiTimer = setTimeout(() => {
+            if (document.getElementById('zoom-modal').classList.contains('active')) {
+              bar.classList.add('zoom-ui-hidden');
+            }
+          }, 6000);
         },
 
         closeZoomModal: function() {
+          clearTimeout(crachaApp.zoomUiTimer);
           document.getElementById('zoom-modal').classList.remove('active');
           document.body.style.overflow = '';
         },
@@ -2721,6 +2753,14 @@
           document.head.appendChild(link);
         }
       })();
+
+      // Reexibe barra de zoom ao clicar em qualquer canto do modal
+      const zoomModalEl = document.getElementById('zoom-modal');
+      if (zoomModalEl) {
+        zoomModalEl.addEventListener('click', () => {
+          if (zoomModalEl.classList.contains('active')) crachaApp.resetZoomUiTimer();
+        });
+      }
 
       // Fechar modal no ESC
       window.addEventListener('keydown', (e) => {
