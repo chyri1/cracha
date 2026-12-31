@@ -2321,11 +2321,13 @@
           }, 300);
         },
 
-        // EXPORTAÇÃO HTML ÚNICO (Frente e Verso)
+        // EXPORTAÇÃO HTML ÚNICO (Frente e Verso — fiel ao preview com zoom próprio)
         downloadHTML: function() {
           const styles = getComputedStyle(root);
-          const frontHtml = document.getElementById('badge-front').outerHTML;
-          const backHtml = document.getElementById('badge-back').outerHTML;
+          const frontEl = document.getElementById('badge-front');
+          const backEl = document.getElementById('badge-back');
+          const frontHtml = frontEl.outerHTML;
+          const backHtml = backEl.outerHTML;
           const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2333,11 +2335,14 @@
   <title>Crachá ISO 7810 (Frente e Verso)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-    body { min-height: 100vh; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; background: #f1f3f9; padding: 24px; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f1f3f9; padding: 64px 24px 24px; overflow: auto; }
+    .stage { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; transform-origin: center center; transition: transform 0.15s ease; }
+    .zoom-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); padding: 6px 12px; border-radius: 9999px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 10; font-size: 13px; font-weight: 700; color: #1b1d24; }
+    .zoom-bar button { width: 28px; height: 28px; border-radius: 50%; border: none; background: #e8ecff; color: #3b50c9; font-weight: 700; cursor: pointer; font-size: 15px; }
     .badge-card { width: 53.98mm; height: 85.60mm; background: #fff; border-radius: ${styles.getPropertyValue('--outer-radius')}; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; padding: 3mm 3.2mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; flex-shrink: 0; background-clip: padding-box; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
-    .diagonal-shape-top, .diagonal-shape-bottom { position: absolute; left: -1px; right: -1px; width: calc(100% + 2px); height: 25mm; z-index: 1; }
-    .diagonal-shape-top { top: -1px; }
-    .diagonal-shape-bottom { bottom: -1px; }
+    .diagonal-shape-top, .diagonal-shape-bottom { position: absolute; left: -2px; right: -2px; width: calc(100% + 4px); height: 25mm; z-index: 1; }
+    .diagonal-shape-top { top: -2px; }
+    .diagonal-shape-bottom { bottom: -2px; }
     .custom-text { color: var(--field-color, #000); }
     .front-top-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 18mm; transform: translateY(${styles.getPropertyValue('--front-logo-y')}); }
     .badge-logo-container { display: flex; justify-content: center; height: 12.5mm; }
@@ -2348,7 +2353,7 @@
     .front-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
     .front-info { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 1mm; margin-bottom: 2mm; transform: translateY(${styles.getPropertyValue('--front-text-y')}); }
     .front-name { font-size: ${styles.getPropertyValue('--front-name-size')}; font-weight: 900; text-transform: uppercase; line-height: 1.1; }
-    .front-role { font-size: ${styles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+    .front-role { font-size: ${styles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
     .front-subrole { font-size: ${styles.getPropertyValue('--front-subrole-size')}; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
     .back-fields-wrapper { display: flex; flex-direction: column; gap: ${styles.getPropertyValue('--back-fields-gap')}; margin-top: ${styles.getPropertyValue('--back-top-space')}; width: 100%; }
     .badge-field { position: relative; z-index: 2; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; border-radius: ${styles.getPropertyValue('--box-radius')}; min-height: ${styles.getPropertyValue('--box-min-height')}; padding: 6px 4px 3px 4px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; }
@@ -2358,11 +2363,31 @@
     .badge-row-split .badge-field { flex: 1; }
     .back-footer-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 12mm; transform: translateY(${styles.getPropertyValue('--back-logo-y')}); }
     .back-logo-subtitle { font-size: ${styles.getPropertyValue('--back-logo-text-size')}; font-weight: 800; color: ${styles.getPropertyValue('--text-color-back-logo')}; text-transform: uppercase; text-align: center; line-height: 1.1; max-width: 95%; margin-top: ${styles.getPropertyValue('--back-logo-gap')}; }
+    @media print { .zoom-bar { display: none; } body { padding: 0; background: #fff; } .stage { transform: none !important; } }
   </style>
 </head>
 <body>
-  ${frontHtml}
-  ${backHtml}
+  <div class="zoom-bar">
+    <button type="button" onclick="setZ(z - 0.15)">−</button>
+    <span id="zlbl">100%</span>
+    <button type="button" onclick="setZ(z + 0.15)">+</button>
+    <button type="button" style="width:auto;padding:0 10px;border-radius:9999px;font-size:12px;" onclick="setZ(1)">100%</button>
+  </div>
+  <div class="stage" id="stage">
+    ${frontHtml}
+    ${backHtml}
+  </div>
+  <script>
+    let z = 1;
+    function setZ(v) {
+      z = Math.max(0.4, Math.min(3, v));
+      document.getElementById('stage').style.transform = 'scale(' + z.toFixed(2) + ')';
+      document.getElementById('zlbl').textContent = Math.round(z * 100) + '%';
+    }
+    window.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) { e.preventDefault(); setZ(z + (e.deltaY < 0 ? 0.12 : -0.12)); }
+    }, { passive: false });
+  <\/script>
 </body>
 </html>`;
           const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
