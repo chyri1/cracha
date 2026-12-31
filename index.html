@@ -3250,23 +3250,24 @@
               cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
               cloneSvg.setAttribute('width', '204');
               cloneSvg.setAttribute('height', '80');
+              cloneSvg.setAttribute('preserveAspectRatio', 'none');
               const serializer = new XMLSerializer();
               const svgStr = serializer.serializeToString(cloneSvg);
               const img = clonedDoc.createElement('img');
               img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
               img.className = svg.className.baseVal || '';
               img.style.position = 'absolute';
-              img.style.left = '-1px';
-              img.style.right = '-1px';
-              img.style.width = 'calc(100% + 2px)';
+              img.style.left = '-2px';
+              img.style.right = '-2px';
+              img.style.width = 'calc(100% + 4px)';
               img.style.height = '25mm';
               img.style.pointerEvents = 'none';
               img.style.zIndex = '1';
               img.style.display = 'block';
               if (svg.classList.contains('diagonal-shape-top')) {
-                img.style.top = '-1px';
+                img.style.top = '-2px';
               } else {
-                img.style.bottom = '-1px';
+                img.style.bottom = '-2px';
               }
               svg.parentNode.replaceChild(img, svg);
             });
