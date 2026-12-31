@@ -1351,13 +1351,26 @@
     }
 
     @media (max-width: 768px) {
-      #cracha-app .modal-overlay { padding: 0; }
+      #cracha-app .modal-overlay {
+        padding: 0;
+        align-items: flex-start;
+      }
       #cracha-app .modal-card {
         width: 100vw;
         max-width: none;
         height: 100vh;
         height: 100dvh;
         border-radius: 0;
+      }
+      #cracha-app .modal-body {
+        padding: 0;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      #cracha-app .modal-scroll-wrapper {
+        align-items: safe center;
+        justify-content: safe center;
+        padding: 64px 16px 32px;
       }
     }
 
