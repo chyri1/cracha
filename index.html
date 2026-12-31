@@ -823,7 +823,7 @@
       height: 100vh;
       max-width: none;
       margin: 0;
-      padding: 68px 16px 104px;
+      padding: 68px 16px 120px;
       overflow-y: auto;
       z-index: 9990;
       background:
@@ -831,6 +831,24 @@
         radial-gradient(circle at 88% 20%, #c4b5fd44, transparent 34%),
         radial-gradient(circle at 20% 85%, #93c5fd44, transparent 38%),
         #eef1f8;
+    }
+
+    #cracha-app.cracha-fullscreen .panel-card {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 720px;
+      z-index: 9992;
+      max-height: 58vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #cracha-app.cracha-fullscreen .panel-card > .tab-content.active {
+      max-height: calc(58vh - 28px);
+      overflow-y: auto;
     }
 
     #cracha-app .cracha-topbar {
@@ -2197,7 +2215,7 @@
           if (!active) return;
           const delta = clientY - startY;
           if (Math.abs(delta) > 4) moved = true;
-          const next = Math.max(0, Math.min(window.innerHeight * 0.72, startHeight + delta));
+          const next = Math.max(0, Math.min(window.innerHeight * 0.72, startHeight - delta));
           if (next < 24) {
             panel.classList.add('panel-collapsed');
             active.style.maxHeight = '0px';
