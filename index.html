@@ -1069,11 +1069,14 @@
       border: none;
       background: transparent;
       color: var(--m3-on-surface-var);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 10px;
+      width: 34px;
+      height: 28px;
+      padding: 0;
       border-radius: 9999px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s ease;
     }
 
@@ -1085,6 +1088,15 @@
     #cracha-app .badges-display.view-front-only .badge-container-back,
     #cracha-app .badges-display.view-back-only .badge-container-front {
       display: none;
+    }
+
+    #cracha-app .badges-display.side-animating .badge-container {
+      animation: crachaSideFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes crachaSideFade {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     #cracha-app.cracha-fullscreen .badges-display {
@@ -1102,9 +1114,15 @@
     <span class="cracha-topbar-title">🪪 Gerador de Crachá</span>
     <div class="cracha-topbar-actions">
       <div class="cracha-side-switch" role="group" aria-label="Mostrar lado do crachá">
-        <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)">Ambos</button>
-        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('front', this)">Frente</button>
-        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('back', this)">Verso</button>
+        <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)" title="Ambos os lados" aria-label="Ambos os lados">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="2"/><rect x="13" y="4" width="8.5" height="16" rx="2"/></svg>
+        </button>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('front', this)" title="Apenas Frente" aria-label="Apenas Frente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><circle cx="12" cy="10" r="2.2"/><path d="M9 16c.8-1.4 2-2 3-2s2.2.6 3 2"/></svg>
+        </button>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('back', this)" title="Apenas Verso" aria-label="Apenas Verso">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><line x1="9" y1="8.5" x2="15" y2="8.5"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15.5" x2="13.5" y2="15.5"/></svg>
+        </button>
       </div>
       <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.openZoomModal()" title="Visualizar com Zoom em Pop-up" aria-label="Zoom">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -1665,9 +1683,11 @@
           if (btn) btn.classList.add('active');
           const display = document.getElementById('badges-display');
           if (!display) return;
-          display.classList.remove('view-front-only', 'view-back-only');
+          display.classList.remove('view-front-only', 'view-back-only', 'side-animating');
+          void display.offsetWidth;
           if (mode === 'front') display.classList.add('view-front-only');
           else if (mode === 'back') display.classList.add('view-back-only');
+          display.classList.add('side-animating');
           if (typeof crachaApp.fitBadgeScale === 'function') {
             requestAnimationFrame(() => crachaApp.fitBadgeScale());
           }
