@@ -1,0 +1,1835 @@
+<!-- Início do Gerador de Crachá Profissional -->
+<div id="cracha-app">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        #cracha-app {
+            --outer-radius: 10px;
+            --box-radius: 10px;
+            --border-color: #000000;
+            --border-width: 2.2px;
+            --box-min-height: 27px;
+            --accent-color: #3b50c9;
+            --stripe-stroke: none;
+            --stripe-stroke-width: 1.5px;
+
+            /* Tipografia e Cores */
+            --text-color-labels: #555555;
+            --text-color-logo: #000000;
+            --text-color-back-logo: #000000;
+            --text-stroke-color: #000000;
+            --text-stroke-width: 0.5px;
+            --logo-shadow: none;
+
+            /* Novos Padrões de Tipografia da Frente */
+            --front-name-size: 12.5pt;
+            --front-role-size: 7.6pt;
+            --front-subrole-size: 7pt;
+            --logo-text-size: 6.2pt;
+            --back-logo-text-size: 5.5pt;
+            --font-family: Arial, Helvetica, sans-serif;
+            --zoom-scale: 1.4;
+
+            /* Novos Padrões de Posicionamento e Deslocamento */
+            --front-logo-y: 9px;
+            --front-photo-y: -3px;
+            --front-text-y: -13px;
+            --front-logo-gap: 1.5px;
+            --back-top-space: 10px;
+            --back-fields-gap: 13px;
+            --back-logo-y: -10px;
+            --back-logo-gap: 1.5px;
+
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            font-family: var(--font-family);
+            color: #333;
+            margin: 10px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        #cracha-app * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ÁREA SUPERIOR: VISUALIZAÇÃO */
+        #cracha-app .preview-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            padding: 5px 0;
+        }
+
+        #cracha-app .zoom-toolbar {
+            background: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        #cracha-app .btn-open-popup {
+            background: #0056b3;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease;
+        }
+
+        #cracha-app .btn-open-popup:hover {
+            background: #004085;
+        }
+
+        #cracha-app .badges-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 100%;
+        }
+
+        #cracha-app .badge-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #cracha-app .badge-tag {
+            font-size: 0.72rem;
+            font-weight: bold;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CARTÃO PADRÃO ISO 7810 ID-1 (53.98mm x 85.60mm) */
+        #cracha-app .badge-card {
+            width: 53.98mm;
+            height: 85.60mm;
+            background: #ffffff;
+            border-radius: var(--outer-radius);
+            border: var(--border-width) solid var(--border-color);
+            padding: 3mm 3.2mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            background-clip: padding-box;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        /* FAIXAS DIAGONAIS DINÂMICAS SVG */
+        #cracha-app .diagonal-shape-top,
+        #cracha-app .diagonal-shape-bottom {
+            position: absolute;
+            left: -1px;
+            right: -1px;
+            width: calc(100% + 2px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #cracha-app .diagonal-shape-top {
+            top: -1px;
+            height: 25mm;
+        }
+
+        #cracha-app .diagonal-shape-bottom {
+            bottom: -1px;
+            height: 25mm;
+        }
+
+        #cracha-app .custom-text {
+            color: var(--field-color, #000000);
+        }
+
+        #cracha-app.stroke-all-active .custom-text {
+            -webkit-text-stroke: var(--text-stroke-width) var(--text-stroke-color);
+        }
+
+        #cracha-app.stroke-on-blue-only .logo-subtitle {
+            -webkit-text-stroke: var(--text-stroke-width) var(--text-stroke-color);
+        }
+
+        /* ESTRUTURA DA FRENTE */
+        #cracha-app .front-top-section {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 18mm;
+            transform: translateY(var(--front-logo-y));
+        }
+
+        #cracha-app .badge-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: height 0.2s ease;
+            height: 12.5mm;
+        }
+
+        #cracha-app .badge-logo-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        #cracha-app .logo-subtitle {
+            font-size: var(--logo-text-size);
+            font-weight: 900;
+            color: var(--text-color-logo);
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.1;
+            max-width: 95%;
+            margin-top: var(--front-logo-gap);
+            text-shadow: var(--logo-shadow);
+        }
+
+        #cracha-app .front-photo-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1mm 0;
+            transform: translateY(var(--front-photo-y));
+        }
+
+        #cracha-app .front-photo-frame {
+            width: 28mm;
+            height: 35mm;
+            border-radius: var(--box-radius);
+            border: var(--border-width) solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+
+        #cracha-app .front-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #cracha-app .front-info {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1mm;
+            margin-bottom: 2mm;
+            transform: translateY(var(--front-text-y));
+        }
+
+        #cracha-app .front-name {
+            font-size: var(--front-name-size);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            word-break: break-word;
+        }
+
+        #cracha-app .front-role {
+            font-size: var(--front-role-size);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        #cracha-app .front-subrole {
+            font-size: var(--front-subrole-size);
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            line-height: 1.1;
+        }
+
+        /* ESTRUTURA DO VERSO */
+        #cracha-app .back-fields-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: var(--back-fields-gap);
+            margin-top: var(--back-top-space);
+            width: 100%;
+        }
+
+        #cracha-app .badge-field {
+            position: relative;
+            z-index: 2;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: var(--box-radius);
+            min-height: var(--box-min-height);
+            padding: 6px 4px 3px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #fff;
+        }
+
+        #cracha-app .badge-field .field-label {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            padding: 0 4px;
+            font-size: 5.2pt;
+            font-weight: bold;
+            color: var(--text-color-labels);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            z-index: 3;
+        }
+
+        #cracha-app .badge-field .field-value {
+            font-size: 7.2pt;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.15;
+            word-break: break-word;
+            width: 100%;
+        }
+
+        #cracha-app .badge-row-split {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 2mm;
+            width: 100%;
+        }
+
+        #cracha-app .badge-row-split .badge-field {
+            flex: 1;
+        }
+
+        #cracha-app .back-footer-section {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 14mm;
+            transform: translateY(var(--back-logo-y));
+        }
+
+        #cracha-app .back-logo-subtitle {
+            font-size: var(--back-logo-text-size);
+            font-weight: 800;
+            color: var(--text-color-back-logo);
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.1;
+            max-width: 95%;
+            margin-top: var(--back-logo-gap);
+            display: block;
+        }
+
+        /* POP-UP / MODAL FLUTUANTE DE ZOOM */
+        #cracha-app .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        #cracha-app .modal-overlay.active {
+            display: flex;
+        }
+
+        #cracha-app .modal-card {
+            background: #ffffff;
+            border-radius: 14px;
+            width: 98%;
+            max-width: 960px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        #cracha-app .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        #cracha-app .modal-header h3 {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a202c;
+        }
+
+        #cracha-app .modal-close-btn {
+            background: #e2e8f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #cracha-app .modal-body {
+            flex: 1;
+            overflow: auto;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f1f5f9;
+        }
+
+        #cracha-app .popup-zoom-controls {
+            background: #ffffff;
+            padding: 6px 16px;
+            border-radius: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        #cracha-app .popup-zoom-controls span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #334155;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        #cracha-app .modal-scroll-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: safe center;
+            align-items: flex-start;
+            padding: 10px 0 40px 0;
+        }
+
+        #cracha-app .modal-badges-stage {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            transform-origin: top center;
+            transform: scale(var(--zoom-scale));
+            transition: transform 0.2s ease;
+            width: max-content;
+            margin: 0 auto;
+        }
+
+        /* PAINEL EM ABAS */
+        #cracha-app .panel-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 720px;
+            overflow: hidden;
+        }
+
+        #cracha-app .nav-tabs-primary {
+            display: flex;
+            background: #f1f3f5;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        #cracha-app .tab-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border: none;
+            background: none;
+            font-size: 0.82rem;
+            font-weight: bold;
+            color: #6c757d;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        #cracha-app .tab-btn.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            background: #ffffff;
+        }
+
+        /* SEGUNDA FILEIRA DE ABAS */
+        #cracha-app .nav-tabs-sub {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 4px 8px;
+            gap: 6px;
+        }
+
+        #cracha-app .sub-tab-btn {
+            flex: 1;
+            padding: 6px 4px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+
+        #cracha-app .sub-tab-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        #cracha-app .tab-content {
+            display: none;
+            padding: 14px 16px;
+        }
+
+        #cracha-app .tab-content.active {
+            display: block;
+        }
+
+        #cracha-app .sub-tab-content {
+            display: none;
+        }
+
+        #cracha-app .sub-tab-content.active {
+            display: block;
+        }
+
+        #cracha-app .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        #cracha-app .control-group {
+            margin-bottom: 4px;
+        }
+
+        #cracha-app .control-group label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: bold;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            color: #444;
+        }
+
+        #cracha-app .input-with-color {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        #cracha-app .input-with-color input[type="text"] {
+            flex: 1;
+        }
+
+        #cracha-app .input-with-color input[type="color"],
+        #cracha-app .control-group input[type="color"] {
+            width: 38px;
+            height: 32px;
+            padding: 1px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        #cracha-app .control-group input[type="text"],
+        #cracha-app .control-group input[type="file"] {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+
+        #cracha-app .control-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-color);
+        }
+
+        #cracha-app .range-val {
+            float: right;
+            font-weight: normal;
+            color: #666;
+        }
+
+        #cracha-app .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 6px 8px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+            grid-column: 1 / -1;
+            margin: 2px 0;
+        }
+
+        #cracha-app .checkbox-group label {
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: none;
+        }
+
+        #cracha-app .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+            grid-column: 1 / -1;
+        }
+
+        #cracha-app button.action-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: white;
+        }
+
+        #cracha-app .btn-print {
+            background-color: #0056b3;
+        }
+
+        #cracha-app .btn-print:hover {
+            background-color: #004085;
+        }
+
+        #cracha-app .btn-svg {
+            background-color: #6f42c1;
+        }
+
+        #cracha-app .btn-svg:hover {
+            background-color: #59359a;
+        }
+
+        #cracha-app .btn-png {
+            background-color: #28a745;
+        }
+
+        #cracha-app .btn-png:hover {
+            background-color: #218838;
+        }
+    </style>
+
+    <!-- PARTE 1: VISUALIZAÇÃO NO TOPO -->
+    <div class="preview-wrapper">
+        <div class="zoom-toolbar">
+            <button class="btn-open-popup" onclick="crachaApp.openZoomModal()">
+                🔍 Visualizar no Pop-up (Zoom e Alta Resolução)
+            </button>
+        </div>
+
+        <!-- ÁREA DE CRACHÁS PRINCIPAL -->
+        <div class="badges-display" id="badges-display">
+
+            <!-- FRENTE -->
+            <div class="badge-container">
+                <span class="badge-tag">Frente</span>
+                <div class="badge-card" id="badge-front">
+
+                    <!-- Faixa Diagonal Topo (Padrão: Esq 30px, Dir 7px, sem contorno por padrão) -->
+                    <svg class="diagonal-shape-top" viewBox="0 0 204 80" preserveAspectRatio="none">
+                        <path class="svg-path-top" d="M 0 0 L 204 0 L 204 7 L 0 30 Z" fill="#3b50c9" stroke="none"
+                            stroke-width="1.5" />
+                    </svg>
+
+                    <!-- Faixa Diagonal Base Espelhada (Padrão: Esq 30px, Dir 7px, sem contorno por padrão) -->
+                    <svg class="diagonal-shape-bottom" viewBox="0 0 204 80" preserveAspectRatio="none">
+                        <path class="svg-path-bottom" d="M 0 80 L 204 80 L 204 73 L 0 50 Z" fill="#3b50c9" stroke="none"
+                            stroke-width="1.5" />
+                    </svg>
+
+                    <div class="front-top-section">
+                        <div class="badge-logo-container front-logo-box">
+                            <img class="badge-logo-target" crossorigin="anonymous"
+                                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png"
+                                alt="Brasão de Votorantim">
+                        </div>
+                        <div class="logo-subtitle out-logo-subtitle">PREFEITURA MUNICIPAL DE VOTORANTIM</div>
+                    </div>
+
+                    <div class="front-photo-wrapper">
+                        <div class="front-photo-frame">
+                            <img class="out-photo"
+                                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuWBZtR2NKcgOPoz5rrC14x5ua3BsN0DTacdPZ0R32sLic_xsDvMXvBgJoIJuP5UFdoOBVx6MLFwfAnNUYdZ9gjtHtlg0c8eNW5I5TgAgUBvahR0XqiSgmmGPUoocZomaMvRDdw0vQ0J1PlhRN-f4fMUZ302PqVnvR1mMEjkYcuS7aizziiiDkFmFpiwWs/s577/Crach%C3%A1.jpg"
+                                alt="Foto">
+                        </div>
+                    </div>
+
+                    <div class="front-info">
+                        <div class="front-name custom-text out-front-name" style="--field-color: #000000;">ARTHUR</div>
+                        <div class="front-role custom-text out-front-role" style="--field-color: #000000;">RECEPCIONISTA
+                            PLANTONISTA</div>
+                        <div class="front-subrole custom-text out-front-subrole" style="--field-color: #000000;">SESA
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VERSO -->
+            <div class="badge-container">
+                <span class="badge-tag">Verso</span>
+                <div class="badge-card" id="badge-back">
+
+                    <div class="back-fields-wrapper">
+                        <div class="badge-field">
+                            <span class="field-label out-label-name">Nome</span>
+                            <div class="field-value custom-text out-back-name" style="--field-color: #000000;">ARTHUR DE
+                                MIRANDA SOUZA</div>
+                        </div>
+
+                        <div class="badge-field">
+                            <span class="field-label out-label-role">Função</span>
+                            <div class="field-value custom-text out-back-role" style="--field-color: #000000;">
+                                RECEPCIONISTA PLANTONISTA</div>
+                        </div>
+
+                        <div class="badge-field">
+                            <span class="field-label out-label-dept">Lotação</span>
+                            <div class="field-value custom-text out-back-dept" style="--field-color: #000000;">
+                                SECRETARIA DE SAÚDE</div>
+                        </div>
+
+                        <div class="badge-row-split">
+                            <div class="badge-field">
+                                <span class="field-label out-label-matr">Matrícula</span>
+                                <div class="field-value custom-text out-back-matr" style="--field-color: #000000;">15976
+                                </div>
+                            </div>
+                            <div class="badge-field">
+                                <span class="field-label out-label-adm">Admissão</span>
+                                <div class="field-value custom-text out-back-adm" style="--field-color: #000000;">
+                                    19/08/2025</div>
+                            </div>
+                        </div>
+
+                        <div class="badge-field">
+                            <span class="field-label out-label-cpf">CPF</span>
+                            <div class="field-value custom-text out-back-cpf" style="--field-color: #000000;">
+                                373.***.***-62</div>
+                        </div>
+                    </div>
+
+                    <div class="back-footer-section">
+                        <div class="badge-logo-container back-logo-box" style="height: 12mm;">
+                            <img class="badge-logo-target" crossorigin="anonymous"
+                                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png"
+                                alt="Brasão de Votorantim">
+                        </div>
+                        <div class="back-logo-subtitle out-back-logo-subtitle">PREFEITURA MUNICIPAL DE VOTORANTIM</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- POP-UP / MODAL FLUTUANTE DE ZOOM -->
+    <div class="modal-overlay" id="zoom-modal" onclick="crachaApp.handleModalOverlayClick(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🔍 Inspeção Detalhada do Crachá</h3>
+                <button class="modal-close-btn" onclick="crachaApp.closeZoomModal()" title="Fechar">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="popup-zoom-controls">
+                    <button class="zoom-btn" onclick="crachaApp.adjustZoom(-0.15)">-</button>
+                    <span id="popup-zoom-level">140%</span>
+                    <button class="zoom-btn" onclick="crachaApp.adjustZoom(0.15)">+</button>
+                    <button class="zoom-btn"
+                        style="width: auto; padding: 0 10px; border-radius: 12px; font-size: 0.75rem;"
+                        onclick="crachaApp.resetZoom()">100%</button>
+                </div>
+                <div class="modal-scroll-wrapper">
+                    <div class="modal-badges-stage" id="modal-badges-stage">
+                        <!-- Conteúdo clonado dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTE 2: PAINEL EM ABAS -->
+    <div class="panel-card">
+
+        <!-- PRIMEIRA FILEIRA: ABAS PRINCIPAIS -->
+        <div class="nav-tabs-primary">
+            <button class="tab-btn active" onclick="crachaApp.switchMainTab('tab-frente', this)">👤 Frente</button>
+            <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-verso', this)">📋 Verso</button>
+            <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-design', this)">🎨 Design & Cores</button>
+            <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-export', this)">🖨️ Exportar</button>
+        </div>
+
+        <!-- ABA 1: FRENTE -->
+        <div class="tab-content active" id="tab-frente">
+            <div class="form-grid">
+                <div class="control-group" style="grid-column: 1 / -1;">
+                    <label>Foto do Funcionário</label>
+                    <input type="file" id="in-photo" accept="image/*">
+                </div>
+
+                <div class="control-group">
+                    <label>Nome em Destaque & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-display-name" value="ARTHUR">
+                        <input type="color" id="col-front-name" value="#000000" title="Cor do Nome">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Função / Cargo & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-role" value="RECEPCIONISTA PLANTONISTA">
+                        <input type="color" id="col-front-role" value="#000000" title="Cor da Função">
+                    </div>
+                </div>
+
+                <div class="control-group" style="grid-column: 1 / -1;">
+                    <label>Subfunção & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-subrole" value="SESA">
+                        <input type="color" id="col-front-subrole" value="#000000" title="Cor da Subfunção">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="chk-sync-role" checked>
+                    <label for="chk-sync-role">Manter função sincronizada com o Verso</label>
+                </div>
+
+                <!-- CONTROLES DE ALTURA E TAMANHO DA FRENTE (COM NOVOS PADRÕES) -->
+                <div class="control-group">
+                    <label>Subir / Descer Nome e Função <span class="range-val"
+                            id="val-front-text-y">-13px</span></label>
+                    <input type="range" id="range-front-text-y" min="-25" max="25" value="-13">
+                </div>
+
+                <div class="control-group">
+                    <label>Subir / Descer Foto <span class="range-val" id="val-front-photo-y">-3px</span></label>
+                    <input type="range" id="range-front-photo-y" min="-20" max="20" value="-3">
+                </div>
+
+                <div class="control-group">
+                    <label>Subir / Descer Brasão do Topo <span class="range-val"
+                            id="val-front-logo-y">9px</span></label>
+                    <input type="range" id="range-front-logo-y" min="-15" max="20" value="9">
+                </div>
+
+                <div class="control-group">
+                    <label>Tam. Nome (Frente) <span class="range-val" id="val-front-name">12.5pt</span></label>
+                    <input type="range" id="range-front-name" min="7" max="16" step="0.5" value="12.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Tam. Função (Frente) <span class="range-val" id="val-front-role">7.6pt</span></label>
+                    <input type="range" id="range-front-role" min="5" max="11" step="0.2" value="7.6">
+                </div>
+
+                <div class="control-group">
+                    <label>Tam. Subfunção (Frente) <span class="range-val" id="val-front-subrole">7pt</span></label>
+                    <input type="range" id="range-front-subrole" min="4" max="11" step="0.2" value="7">
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: VERSO -->
+        <div class="tab-content" id="tab-verso">
+            <div class="form-grid">
+                <div class="control-group">
+                    <label>Nome Completo & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-name" value="ARTHUR DE MIRANDA SOUZA">
+                        <input type="color" id="col-back-name" value="#000000" title="Cor do Nome">
+                    </div>
+                </div>
+
+                <div class="control-group" id="group-back-role" style="display: none;">
+                    <label>Função Verso & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-back-role" value="RECEPCIONISTA PLANTONISTA">
+                        <input type="color" id="col-back-role" value="#000000" title="Cor da Função">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Lotação & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-dept" value="SECRETARIA DE SAÚDE">
+                        <input type="color" id="col-back-dept" value="#000000" title="Cor da Lotação">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Matrícula & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-matr" value="15976">
+                        <input type="color" id="col-back-matr" value="#000000" title="Cor da Matrícula">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Admissão & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-adm" value="19/08/2025">
+                        <input type="color" id="col-back-adm" value="#000000" title="Cor da Admissão">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>CPF & Cor</label>
+                    <div class="input-with-color">
+                        <input type="text" id="in-cpf" value="373.***.***-62">
+                        <input type="color" id="col-back-cpf" value="#000000" title="Cor do CPF">
+                    </div>
+                </div>
+
+                <!-- CONTROLES EXPANDIDOS DO VERSO -->
+                <div class="control-group">
+                    <label>Espaço em Branco do Topo <span class="range-val" id="val-back-top-space">10px</span></label>
+                    <input type="range" id="range-back-top-space" min="0" max="40" value="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Espaço Entre Caixas (Até 20px) <span class="range-val"
+                            id="val-back-fields-gap">13px</span></label>
+                    <input type="range" id="range-back-fields-gap" min="0" max="20" step="0.5" value="13">
+                </div>
+
+                <div class="control-group">
+                    <label>Subir / Descer Brasão Inferior <span class="range-val"
+                            id="val-back-logo-y">-10px</span></label>
+                    <input type="range" id="range-back-logo-y" min="-15" max="15" value="-10">
+                </div>
+
+                <div class="control-group">
+                    <label>Cor dos Rótulos (NOME, CPF, ETC.)</label>
+                    <input type="color" id="in-label-color" value="#555555" style="width: 100%;">
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 3: DESIGN & CORES -->
+        <div class="tab-content" id="tab-design" style="padding-top: 0; padding-left: 0; padding-right: 0;">
+
+            <!-- SEGUNDA FILEIRA DE NAVEGAÇÃO -->
+            <div class="nav-tabs-sub">
+                <button class="sub-tab-btn active" onclick="crachaApp.switchSubTab('sub-brasao', this)">🏛️ Brasão &
+                    Textos</button>
+                <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-contornos', this)">🔤 Contorno
+                    Letras</button>
+                <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-faixa', this)">📐 Diagonais</button>
+                <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-medidas', this)">📏 Medidas</button>
+            </div>
+
+            <div style="padding: 14px 16px;">
+                <!-- SUB-ABA 1: BRASÃO & TEXTOS INDIVIDUAIS FRENTE/VERSO -->
+                <div class="sub-tab-content active" id="sub-brasao">
+                    <div class="form-grid">
+                        <div class="control-group" style="grid-column: 1 / -1;">
+                            <label>Substituir Brasão / Logotipo</label>
+                            <input type="file" id="in-logo" accept="image/*">
+                        </div>
+
+                        <!-- FRENTE: TEXTO & ESPAÇAMENTO -->
+                        <div class="control-group" style="grid-column: 1 / -1;">
+                            <label>Texto Subjacente do Brasão (Frente) & Cor</label>
+                            <div class="input-with-color">
+                                <input type="text" id="in-logo-text" value="PREFEITURA MUNICIPAL DE VOTORANTIM">
+                                <input type="color" id="in-logo-text-color" value="#000000" title="Cor do Texto">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Espaçamento Brasão/Texto (Frente) <span class="range-val"
+                                    id="val-front-logo-gap">1.5px</span></label>
+                            <input type="range" id="range-front-logo-gap" min="-5" max="15" step="0.5" value="1.5">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Tam. Texto Brasão (Frente) <span class="range-val"
+                                    id="val-logo-size">6.2pt</span></label>
+                            <input type="range" id="range-logo-size" min="4" max="10" step="0.2" value="6.2">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="chk-logo-shadow">
+                            <label for="chk-logo-shadow">Ativar sombra no texto do brasão da frente</label>
+                        </div>
+
+                        <!-- VERSO: OPÇÃO DE REPETIR OU PERSONALIZAR TEXTO -->
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="chk-show-back-logo-text" checked>
+                            <label for="chk-show-back-logo-text">Exibir texto abaixo do brasão no Verso</label>
+                        </div>
+
+                        <div class="checkbox-group" id="group-chk-sync-logo-text">
+                            <input type="checkbox" id="chk-sync-logo-text" checked>
+                            <label for="chk-sync-logo-text">Repetir mesmo texto da Frente no Verso</label>
+                        </div>
+
+                        <div class="control-group" id="group-back-logo-custom-text"
+                            style="grid-column: 1 / -1; display: none;">
+                            <label>Texto do Brasão do Verso (Personalizado) & Cor</label>
+                            <div class="input-with-color">
+                                <input type="text" id="in-back-logo-text" value="PREFEITURA MUNICIPAL DE VOTORANTIM">
+                                <input type="color" id="col-back-logo-text" value="#000000" title="Cor do Texto Verso">
+                            </div>
+                        </div>
+
+                        <div class="control-group" id="group-back-logo-gap">
+                            <label>Espaçamento Brasão/Texto (Verso) <span class="range-val"
+                                    id="val-back-logo-gap">1.5px</span></label>
+                            <input type="range" id="range-back-logo-gap" min="-5" max="15" step="0.5" value="1.5">
+                        </div>
+
+                        <div class="control-group" id="group-back-logo-size">
+                            <label>Tam. Texto Brasão (Verso) <span class="range-val"
+                                    id="val-back-logo-size">5.5pt</span></label>
+                            <input type="range" id="range-back-logo-size" min="3.5" max="9" step="0.2" value="5.5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-ABA 2: CONTORNO DE TEXTOS (DESATIVADO POR PADRÃO) -->
+                <div class="sub-tab-content" id="sub-contornos">
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label>Cor do Contorno das Letras</label>
+                            <input type="color" id="in-text-stroke-color" value="#000000">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Espessura do Contorno <span class="range-val"
+                                    id="val-text-stroke">0.5px</span></label>
+                            <input type="range" id="range-text-stroke" min="0.1" max="1.5" step="0.1" value="0.5">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="radio" name="opt-stroke-mode" id="rad-stroke-none" checked>
+                            <label for="rad-stroke-none">Desativar contorno de texto</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="radio" name="opt-stroke-mode" id="rad-stroke-blue">
+                            <label for="rad-stroke-blue">Exibir contorno APENAS quando o texto estiver sobre a área
+                                azul/colorida</label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="radio" name="opt-stroke-mode" id="rad-stroke-all">
+                            <label for="rad-stroke-all">Exibir contorno em TODOS os textos do crachá</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-ABA 3: FAIXAS DIAGONAIS INDIVIDUALIZADAS (OPT-IN NA BORDA) -->
+                <div class="sub-tab-content" id="sub-faixa">
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label>Cor da Faixa Diagonal</label>
+                            <input type="color" id="in-accent-color" value="#3b50c9">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Cor da Linha Delimitadora</label>
+                            <input type="color" id="in-stripe-stroke-color" value="#000000">
+                        </div>
+
+                        <!-- ALTURAS INDIVIDUAIS DO TOPO (PADRÃO: ESQ 30px / DIR 7px) -->
+                        <div class="control-group">
+                            <label>Topo: Altura Esq <span class="range-val" id="val-top-start">30px</span></label>
+                            <input type="range" id="range-top-start" min="0" max="80" value="30">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Topo: Altura Dir <span class="range-val" id="val-top-end">7px</span></label>
+                            <input type="range" id="range-top-end" min="0" max="80" value="7">
+                        </div>
+
+                        <!-- ALTURAS INDIVIDUAIS DA BASE (PADRÃO: ESQ 30px / DIR 7px) -->
+                        <div class="control-group">
+                            <label>Base: Altura Esq <span class="range-val" id="val-bot-start">30px</span></label>
+                            <input type="range" id="range-bot-start" min="0" max="80" value="30">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Base: Altura Dir <span class="range-val" id="val-bot-end">7px</span></label>
+                            <input type="range" id="range-bot-end" min="0" max="80" value="7">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="chk-stripe-stroke">
+                            <label for="chk-stripe-stroke">Ativar contorno preto fino na borda da diagonal
+                                (Opt-in)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-ABA 4: MEDIDAS & BORDA -->
+                <div class="sub-tab-content" id="sub-medidas">
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label>Cor das Bordas Gerais</label>
+                            <input type="color" id="in-border-color" value="#000000">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Altura das Caixas <span class="range-val" id="val-height">27px</span></label>
+                            <input type="range" id="range-height" min="22" max="36" value="27">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Curvatura das Caixas <span class="range-val" id="val-box">10px</span></label>
+                            <input type="range" id="range-box" min="0" max="25" value="10">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Curvatura Externa (Padrão 10px) <span class="range-val"
+                                    id="val-outer">10px</span></label>
+                            <input type="range" id="range-outer" min="0" max="55" value="10">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Espessura Contornos <span class="range-val" id="val-border">2.2px</span></label>
+                            <input type="range" id="range-border" min="1" max="4.5" step="0.2" value="2.2">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 4: EXPORTAR / IMPRIMIR -->
+        <div class="tab-content" id="tab-export">
+            <div class="form-grid">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="chk-duplex">
+                    <label for="chk-duplex">Modo Dupla Face (Frente na Pág. 1 e Verso na Pág. 2 centralizados)</label>
+                </div>
+
+                <div class="btn-grid" style="grid-column: 1 / -1;">
+                    <button class="action-btn btn-print" onclick="crachaApp.printBadges()">🖨️ Imprimir Crachás (Tamanho
+                        Real)</button>
+                    <button class="action-btn btn-svg" onclick="crachaApp.downloadSVG()">⚡ Baixar SVG
+                        (Vetorial)</button>
+                    <button class="action-btn btn-png" id="btn-download-img">🖼️ Baixar PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.getElementById('cracha-app');
+            let currentZoom = 1.4;
+
+            // NAVEGAÇÃO ENTRE ABAS
+            window.crachaApp = {
+                switchMainTab: function (tabId, btn) {
+                    root.querySelectorAll('.nav-tabs-primary .tab-btn').forEach(b => b.classList.remove('active'));
+                    root.querySelectorAll('.panel-card > .tab-content').forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                },
+
+                switchSubTab: function (subTabId, btn) {
+                    root.querySelectorAll('.nav-tabs-sub .sub-tab-btn').forEach(b => b.classList.remove('active'));
+                    root.querySelectorAll('#tab-design .sub-tab-content').forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById(subTabId).classList.add('active');
+                },
+
+                // ZOOM & POP-UP MODAL
+                openZoomModal: function () {
+                    const mainStage = document.getElementById('badges-display');
+                    const modalStage = document.getElementById('modal-badges-stage');
+                    modalStage.innerHTML = mainStage.innerHTML;
+                    document.getElementById('zoom-modal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    crachaApp.updateZoom();
+                },
+
+                closeZoomModal: function () {
+                    document.getElementById('zoom-modal').classList.remove('active');
+                    document.body.style.overflow = '';
+                },
+
+                handleModalOverlayClick: function (e) {
+                    if (e.target.id === 'zoom-modal') {
+                        crachaApp.closeZoomModal();
+                    }
+                },
+
+                adjustZoom: function (delta) {
+                    currentZoom = Math.min(Math.max(0.6, currentZoom + delta), 2.5);
+                    crachaApp.updateZoom();
+                },
+
+                resetZoom: function () {
+                    currentZoom = 1.0;
+                    crachaApp.updateZoom();
+                },
+
+                updateZoom: function () {
+                    root.style.setProperty('--zoom-scale', currentZoom);
+                    const lbl = `${Math.round(currentZoom * 100)}%`;
+                    const pLbl = document.getElementById('popup-zoom-level');
+                    if (pLbl) pLbl.textContent = lbl;
+                },
+
+                // IMPRESSÃO ISOLADA
+                printBadges: function () {
+                    const isDuplex = document.getElementById('chk-duplex').checked;
+                    const frontHtml = document.getElementById('badge-front').outerHTML;
+                    const backHtml = document.getElementById('badge-back').outerHTML;
+                    const rootStyles = getComputedStyle(root);
+
+                    const iframe = document.createElement('iframe');
+                    iframe.style.position = 'fixed';
+                    iframe.style.right = '0';
+                    iframe.style.bottom = '0';
+                    iframe.style.width = '0';
+                    iframe.style.height = '0';
+                    iframe.style.border = '0';
+                    document.body.appendChild(iframe);
+
+                    const doc = iframe.contentWindow.document;
+                    doc.open();
+                    doc.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <meta charset="UTF-8">
+              <title>Impressão de Crachá ISO 7810</title>
+              <style>
+                * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+                @page { size: A4 portrait; margin: 0; }
+                body { margin: 0; padding: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                
+                .badge-card {
+                  width: 53.98mm;
+                  height: 85.60mm;
+                  background: #ffffff;
+                  border-radius: ${rootStyles.getPropertyValue('--outer-radius')};
+                  border: ${rootStyles.getPropertyValue('--border-width')} solid ${rootStyles.getPropertyValue('--border-color')};
+                  padding: 3mm 3.2mm;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                  position: relative;
+                  overflow: hidden;
+                  page-break-inside: avoid;
+                }
+
+                .diagonal-shape-top, .diagonal-shape-bottom { position: absolute; left: -1px; right: -1px; width: calc(100% + 2px); height: 25mm; z-index: 1; }
+                .diagonal-shape-top { top: -1px; }
+                .diagonal-shape-bottom { bottom: -1px; }
+
+                .custom-text { color: var(--field-color, #000); }
+                ${root.classList.contains('stroke-all-active') ? `
+                  .custom-text { -webkit-text-stroke: ${rootStyles.getPropertyValue('--text-stroke-width')} ${rootStyles.getPropertyValue('--text-stroke-color')}; }
+                ` : ''}
+
+                ${root.classList.contains('stroke-on-blue-only') || root.classList.contains('stroke-all-active') ? `
+                  .logo-subtitle { -webkit-text-stroke: ${rootStyles.getPropertyValue('--text-stroke-width')} ${rootStyles.getPropertyValue('--text-stroke-color')}; }
+                ` : ''}
+
+                .front-top-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 18mm; transform: translateY(${rootStyles.getPropertyValue('--front-logo-y')}); }
+                .badge-logo-container { display: flex; justify-content: center; align-items: center; height: 12.5mm; }
+                .badge-logo-container img { max-height: 100%; max-width: 100%; object-fit: contain; }
+                .logo-subtitle {
+                  font-size: ${rootStyles.getPropertyValue('--logo-text-size')};
+                  font-weight: 900;
+                  color: ${rootStyles.getPropertyValue('--text-color-logo')};
+                  text-transform: uppercase;
+                  text-align: center;
+                  line-height: 1.1;
+                  max-width: 95%;
+                  margin-top: ${rootStyles.getPropertyValue('--front-logo-gap')};
+                  text-shadow: ${rootStyles.getPropertyValue('--logo-shadow')};
+                }
+
+                .front-photo-wrapper { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; margin: 1mm 0; transform: translateY(${rootStyles.getPropertyValue('--front-photo-y')}); }
+                .front-photo-frame { width: 28mm; height: 35mm; border-radius: ${rootStyles.getPropertyValue('--box-radius')}; border: ${rootStyles.getPropertyValue('--border-width')} solid ${rootStyles.getPropertyValue('--border-color')}; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa; }
+                .front-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+                
+                .front-info { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 1mm; margin-bottom: 2mm; transform: translateY(${rootStyles.getPropertyValue('--front-text-y')}); }
+                .front-name { font-size: ${rootStyles.getPropertyValue('--front-name-size')}; font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+                .front-role { font-size: ${rootStyles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+                .front-subrole { font-size: ${rootStyles.getPropertyValue('--front-subrole-size')}; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+
+                .back-fields-wrapper { display: flex; flex-direction: column; gap: ${rootStyles.getPropertyValue('--back-fields-gap')}; margin-top: ${rootStyles.getPropertyValue('--back-top-space')}; width: 100%; }
+                .badge-field { position: relative; z-index: 2; border: ${rootStyles.getPropertyValue('--border-width')} solid ${rootStyles.getPropertyValue('--border-color')}; border-radius: ${rootStyles.getPropertyValue('--box-radius')}; min-height: ${rootStyles.getPropertyValue('--box-min-height')}; padding: 6px 4px 3px 4px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; }
+                .badge-field .field-label { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 4px; font-size: 5.2pt; font-weight: bold; color: ${rootStyles.getPropertyValue('--text-color-labels')}; text-transform: uppercase; white-space: nowrap; z-index: 3; }
+                .badge-field .field-value { font-size: 7.2pt; font-weight: 900; text-transform: uppercase; width: 100%; }
+
+                .badge-row-split { position: relative; z-index: 2; display: flex; gap: 2mm; width: 100%; }
+                .badge-row-split .badge-field { flex: 1; }
+                .back-footer-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 12mm; transform: translateY(${rootStyles.getPropertyValue('--back-logo-y')}); }
+                .back-logo-subtitle { font-size: ${rootStyles.getPropertyValue('--back-logo-text-size')}; font-weight: 800; color: ${rootStyles.getPropertyValue('--text-color-back-logo')}; text-transform: uppercase; text-align: center; margin-top: ${rootStyles.getPropertyValue('--back-logo-gap')}; }
+
+                ${!isDuplex ? `
+                  .print-wrap {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 15mm;
+                    height: 100vh;
+                    width: 100vw;
+                  }
+                ` : `
+                  .page-box {
+                    height: 100vh;
+                    width: 100vw;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    page-break-after: always;
+                  }
+                `}
+              </style>
+            </head>
+            <body>
+              ${!isDuplex ? `
+                <div class="print-wrap">
+                  ${frontHtml}
+                  ${backHtml}
+                </div>
+              ` : `
+                <div class="page-box">${frontHtml}</div>
+                <div class="page-box">${backHtml}</div>
+              `}
+            </body>
+            </html>
+          `);
+                    doc.close();
+
+                    setTimeout(() => {
+                        iframe.contentWindow.focus();
+                        iframe.contentWindow.print();
+                        setTimeout(() => document.body.removeChild(iframe), 1500);
+                    }, 500);
+                },
+
+                // EXPORTAÇÃO SVG
+                downloadSVG: function () {
+                    const styles = getComputedStyle(root);
+                    const makeSvg = (el) => {
+                        return `<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="53.98mm" height="85.60mm" viewBox="0 0 204 323">
+  <foreignObject width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        .badge-card { width: 53.98mm; height: 85.60mm; background: #fff; border-radius: ${styles.getPropertyValue('--outer-radius')}; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; padding: 3mm 3.2mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+        .diagonal-shape-top, .diagonal-shape-bottom { position: absolute; left: -1px; right: -1px; width: calc(100% + 2px); height: 25mm; }
+        .diagonal-shape-top { top: -1px; }
+        .diagonal-shape-bottom { bottom: -1px; }
+        .custom-text { color: var(--field-color, #000); }
+        .front-top-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; transform: translateY(${styles.getPropertyValue('--front-logo-y')}); }
+        .badge-logo-container { display: flex; justify-content: center; height: 12.5mm; }
+        .badge-logo-container img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .logo-subtitle { font-size: ${styles.getPropertyValue('--logo-text-size')}; font-weight: 900; color: ${styles.getPropertyValue('--text-color-logo')}; text-transform: uppercase; text-align: center; text-shadow: ${styles.getPropertyValue('--logo-shadow')}; margin-top: ${styles.getPropertyValue('--front-logo-gap')}; ${root.classList.contains('stroke-on-blue-only') || root.classList.contains('stroke-all-active') ? `-webkit-text-stroke: ${styles.getPropertyValue('--text-stroke-width')} ${styles.getPropertyValue('--text-stroke-color')};` : ''} }
+        .front-photo-wrapper { position: relative; z-index: 2; display: flex; justify-content: center; margin: 1mm 0; transform: translateY(${styles.getPropertyValue('--front-photo-y')}); }
+        .front-photo-frame { width: 28mm; height: 35mm; border-radius: ${styles.getPropertyValue('--box-radius')}; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f8f9fa; }
+        .front-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .front-info { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 1mm; margin-bottom: 2mm; transform: translateY(${styles.getPropertyValue('--front-text-y')}); }
+        .front-name { font-size: ${styles.getPropertyValue('--front-name-size')}; font-weight: 900; text-transform: uppercase; }
+        .front-role { font-size: ${styles.getPropertyValue('--front-role-size')}; font-weight: 800; text-transform: uppercase; }
+        .front-subrole { font-size: ${styles.getPropertyValue('--front-subrole-size')}; font-weight: 700; text-transform: uppercase; }
+        .back-fields-wrapper { display: flex; flex-direction: column; gap: ${styles.getPropertyValue('--back-fields-gap')}; margin-top: ${styles.getPropertyValue('--back-top-space')}; width: 100%; }
+        .badge-field { position: relative; z-index: 2; border: ${styles.getPropertyValue('--border-width')} solid ${styles.getPropertyValue('--border-color')}; border-radius: ${styles.getPropertyValue('--box-radius')}; min-height: ${styles.getPropertyValue('--box-min-height')}; padding: 6px 4px 3px 4px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fff; }
+        .badge-field .field-label { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 4px; font-size: 5.2pt; font-weight: bold; color: ${styles.getPropertyValue('--text-color-labels')}; text-transform: uppercase; white-space: nowrap; }
+        .badge-field .field-value { font-size: 7.2pt; font-weight: 900; text-transform: uppercase; width: 100%; }
+        .badge-row-split { display: flex; gap: 2mm; width: 100%; position: relative; z-index: 2; }
+        .badge-row-split .badge-field { flex: 1; }
+        .back-footer-section { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 12mm; transform: translateY(${styles.getPropertyValue('--back-logo-y')}); }
+        .back-logo-subtitle { font-size: ${styles.getPropertyValue('--back-logo-text-size')}; font-weight: 800; color: ${styles.getPropertyValue('--text-color-back-logo')}; text-transform: uppercase; text-align: center; margin-top: ${styles.getPropertyValue('--back-logo-gap')}; }
+      </style>
+      ${new XMLSerializer().serializeToString(el)}
+    </div>
+  </foreignObject>
+</svg>`;
+                    };
+
+                    const fBlob = new Blob([makeSvg(document.getElementById('badge-front'))], { type: 'image/svg+xml' });
+                    const fA = document.createElement('a');
+                    fA.href = URL.createObjectURL(fBlob);
+                    fA.download = 'cracha-frente.svg';
+                    fA.click();
+
+                    setTimeout(() => {
+                        const bBlob = new Blob([makeSvg(document.getElementById('badge-back'))], { type: 'image/svg+xml' });
+                        const bA = document.createElement('a');
+                        bA.href = URL.createObjectURL(bBlob);
+                        bA.download = 'cracha-verso.svg';
+                        bA.click();
+                    }, 300);
+                }
+            };
+
+            // VINCULAÇÃO DE TEXTOS E CORES
+            const bindField = (inputId, colorId, targetClass, transform = true) => {
+                const input = document.getElementById(inputId);
+                const colorInput = document.getElementById(colorId);
+
+                if (input) {
+                    input.addEventListener('input', (e) => {
+                        const val = transform ? e.target.value.toUpperCase() : e.target.value;
+                        root.querySelectorAll(`.${targetClass}`).forEach(el => el.textContent = val);
+                    });
+                }
+
+                if (colorInput) {
+                    colorInput.addEventListener('input', (e) => {
+                        const col = e.target.value;
+                        root.querySelectorAll(`.${targetClass}`).forEach(el => {
+                            el.style.setProperty('--field-color', col);
+                        });
+                    });
+                }
+            };
+
+            bindField('in-name', 'col-back-name', 'out-back-name');
+            bindField('in-display-name', 'col-front-name', 'out-front-name');
+            bindField('in-dept', 'col-back-dept', 'out-back-dept');
+            bindField('in-matr', 'col-back-matr', 'out-back-matr');
+            bindField('in-adm', 'col-back-adm', 'out-back-adm');
+            bindField('in-cpf', 'col-back-cpf', 'out-back-cpf', false);
+
+            // Função com sincronização
+            const inRole = document.getElementById('in-role');
+            const inBackRole = document.getElementById('in-back-role');
+            const colFrontRole = document.getElementById('col-front-role');
+            const colBackRole = document.getElementById('col-back-role');
+            const chkSyncRole = document.getElementById('chk-sync-role');
+            const groupBackRole = document.getElementById('group-back-role');
+
+            inRole.addEventListener('input', (e) => {
+                const val = e.target.value.toUpperCase();
+                root.querySelectorAll('.out-front-role').forEach(el => el.textContent = val);
+                if (chkSyncRole.checked) {
+                    root.querySelectorAll('.out-back-role').forEach(el => el.textContent = val);
+                    inBackRole.value = val;
+                }
+            });
+
+            colFrontRole.addEventListener('input', (e) => {
+                const col = e.target.value;
+                root.querySelectorAll('.out-front-role').forEach(el => el.style.setProperty('--field-color', col));
+                if (chkSyncRole.checked) {
+                    root.querySelectorAll('.out-back-role').forEach(el => el.style.setProperty('--field-color', col));
+                    colBackRole.value = col;
+                }
+            });
+
+            inBackRole.addEventListener('input', (e) => {
+                if (!chkSyncRole.checked) {
+                    root.querySelectorAll('.out-back-role').forEach(el => el.textContent = e.target.value.toUpperCase());
+                }
+            });
+
+            colBackRole.addEventListener('input', (e) => {
+                if (!chkSyncRole.checked) {
+                    root.querySelectorAll('.out-back-role').forEach(el => el.style.setProperty('--field-color', e.target.value));
+                }
+            });
+
+            chkSyncRole.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    groupBackRole.style.display = 'none';
+                    root.querySelectorAll('.out-back-role').forEach(el => {
+                        el.textContent = inRole.value.toUpperCase();
+                        el.style.setProperty('--field-color', colFrontRole.value);
+                    });
+                } else {
+                    groupBackRole.style.display = 'block';
+                }
+            });
+
+            // Subfunção e seu tamanho
+            const inSubrole = document.getElementById('in-subrole');
+            const colSubrole = document.getElementById('col-front-subrole');
+
+            inSubrole.addEventListener('input', (e) => {
+                const val = e.target.value.trim();
+                root.querySelectorAll('.out-front-subrole').forEach(el => {
+                    if (val === '') {
+                        el.style.display = 'none';
+                        el.textContent = '';
+                    } else {
+                        el.style.display = 'block';
+                        el.textContent = val.toUpperCase();
+                    }
+                });
+            });
+
+            colSubrole.addEventListener('input', (e) => {
+                root.querySelectorAll('.out-front-subrole').forEach(el => el.style.setProperty('--field-color', e.target.value));
+            });
+
+            document.getElementById('range-front-subrole').addEventListener('input', (e) => {
+                const val = `${e.target.value}pt`;
+                root.style.setProperty('--front-subrole-size', val);
+                document.getElementById('val-front-subrole').textContent = val;
+            });
+
+            // Cor dos Rótulos do Verso
+            document.getElementById('in-label-color').addEventListener('input', (e) => {
+                root.style.setProperty('--text-color-labels', e.target.value);
+            });
+
+            // DESLOCAMENTOS VERTICAIS LIVRES
+            document.getElementById('range-front-text-y').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--front-text-y', val);
+                document.getElementById('val-front-text-y').textContent = val;
+            });
+
+            document.getElementById('range-front-photo-y').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--front-photo-y', val);
+                document.getElementById('val-front-photo-y').textContent = val;
+            });
+
+            document.getElementById('range-front-logo-y').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--front-logo-y', val);
+                document.getElementById('val-front-logo-y').textContent = val;
+            });
+
+            document.getElementById('range-back-top-space').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--back-top-space', val);
+                document.getElementById('val-back-top-space').textContent = val;
+            });
+
+            document.getElementById('range-back-fields-gap').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--back-fields-gap', val);
+                document.getElementById('val-back-fields-gap').textContent = val;
+            });
+
+            document.getElementById('range-back-logo-y').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--back-logo-y', val);
+                document.getElementById('val-back-logo-y').textContent = val;
+            });
+
+            // Tamanhos de fonte da frente
+            document.getElementById('range-front-name').addEventListener('input', (e) => {
+                const val = `${e.target.value}pt`;
+                root.style.setProperty('--front-name-size', val);
+                document.getElementById('val-front-name').textContent = val;
+            });
+
+            document.getElementById('range-front-role').addEventListener('input', (e) => {
+                const val = `${e.target.value}pt`;
+                root.style.setProperty('--front-role-size', val);
+                document.getElementById('val-front-role').textContent = val;
+            });
+
+            // TEXTO DO BRASÃO DA FRENTE & ESPAÇAMENTO INDIVIDUAL
+            const inLogoText = document.getElementById('in-logo-text');
+            const inBackLogoText = document.getElementById('in-back-logo-text');
+            const chkSyncLogoText = document.getElementById('chk-sync-logo-text');
+            const chkShowBackLogoText = document.getElementById('chk-show-back-logo-text');
+
+            function syncBackLogoSubtitle() {
+                if (!chkShowBackLogoText.checked) {
+                    root.querySelectorAll('.out-back-logo-subtitle').forEach(el => el.style.display = 'none');
+                    return;
+                }
+                root.querySelectorAll('.out-back-logo-subtitle').forEach(el => el.style.display = 'block');
+                const text = chkSyncLogoText.checked ? inLogoText.value.trim().toUpperCase() : inBackLogoText.value.trim().toUpperCase();
+                root.querySelectorAll('.out-back-logo-subtitle').forEach(el => el.textContent = text);
+            }
+
+            inLogoText.addEventListener('input', (e) => {
+                const text = e.target.value.trim().toUpperCase();
+                root.querySelectorAll('.out-logo-subtitle').forEach(el => {
+                    el.textContent = text;
+                    el.style.display = text === '' ? 'none' : 'block';
+                });
+                root.querySelectorAll('.front-logo-box').forEach(box => {
+                    box.style.height = text === '' ? '16mm' : (text.length > 25 ? '11mm' : '12.5mm');
+                });
+                if (chkSyncLogoText.checked) syncBackLogoSubtitle();
+            });
+
+            inBackLogoText.addEventListener('input', syncBackLogoSubtitle);
+
+            chkShowBackLogoText.addEventListener('change', (e) => {
+                const show = e.target.checked;
+                document.getElementById('group-chk-sync-logo-text').style.display = show ? 'flex' : 'none';
+                document.getElementById('group-back-logo-gap').style.display = show ? 'block' : 'none';
+                document.getElementById('group-back-logo-size').style.display = show ? 'block' : 'none';
+                if (show && !chkSyncLogoText.checked) {
+                    document.getElementById('group-back-logo-custom-text').style.display = 'block';
+                } else {
+                    document.getElementById('group-back-logo-custom-text').style.display = 'none';
+                }
+                syncBackLogoSubtitle();
+            });
+
+            chkSyncLogoText.addEventListener('change', (e) => {
+                document.getElementById('group-back-logo-custom-text').style.display = e.target.checked ? 'none' : 'block';
+                syncBackLogoSubtitle();
+            });
+
+            document.getElementById('col-back-logo-text').addEventListener('input', (e) => {
+                root.style.setProperty('--text-color-back-logo', e.target.value);
+            });
+
+            // ESPAÇAMENTO ENTRE BRASÃO E TEXTO (FRENTE E VERSO)
+            document.getElementById('range-front-logo-gap').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--front-logo-gap', val);
+                document.getElementById('val-front-logo-gap').textContent = val;
+            });
+
+            document.getElementById('range-back-logo-gap').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--back-logo-gap', val);
+                document.getElementById('val-back-logo-gap').textContent = val;
+            });
+
+            document.getElementById('range-logo-size').addEventListener('input', (e) => {
+                const val = `${e.target.value}pt`;
+                root.style.setProperty('--logo-text-size', val);
+                document.getElementById('val-logo-size').textContent = val;
+            });
+
+            document.getElementById('range-back-logo-size').addEventListener('input', (e) => {
+                const val = `${e.target.value}pt`;
+                root.style.setProperty('--back-logo-text-size', val);
+                document.getElementById('val-back-logo-size').textContent = val;
+            });
+
+            document.getElementById('in-logo-text-color').addEventListener('input', (e) => {
+                root.style.setProperty('--text-color-logo', e.target.value);
+            });
+
+            document.getElementById('chk-logo-shadow').addEventListener('change', (e) => {
+                root.style.setProperty('--logo-shadow', e.target.checked ? '0 1px 2px rgba(255,255,255,0.8)' : 'none');
+            });
+
+            // CONTORNOS DE LETRAS
+            document.getElementById('in-text-stroke-color').addEventListener('input', (e) => {
+                root.style.setProperty('--text-stroke-color', e.target.value);
+            });
+
+            document.getElementById('range-text-stroke').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--text-stroke-width', val);
+                document.getElementById('val-text-stroke').textContent = val;
+            });
+
+            function updateStrokeMode() {
+                root.classList.remove('stroke-all-active', 'stroke-on-blue-only');
+                if (document.getElementById('rad-stroke-all').checked) {
+                    root.classList.add('stroke-all-active');
+                } else if (document.getElementById('rad-stroke-blue').checked) {
+                    root.classList.add('stroke-on-blue-only');
+                }
+            }
+
+            document.getElementById('rad-stroke-blue').addEventListener('change', updateStrokeMode);
+            document.getElementById('rad-stroke-all').addEventListener('change', updateStrokeMode);
+            document.getElementById('rad-stroke-none').addEventListener('change', updateStrokeMode);
+
+            // CÁLCULO DAS DIAGONAIS INDIVIDUALIZADAS
+            const rTopStart = document.getElementById('range-top-start');
+            const rTopEnd = document.getElementById('range-top-end');
+            const rBotStart = document.getElementById('range-bot-start');
+            const rBotEnd = document.getElementById('range-bot-end');
+
+            function updateDiagonals() {
+                const topL = parseInt(rTopStart.value);
+                const topR = parseInt(rTopEnd.value);
+                const botL = parseInt(rBotStart.value);
+                const botR = parseInt(rBotEnd.value);
+
+                document.getElementById('val-top-start').textContent = `${topL}px`;
+                document.getElementById('val-top-end').textContent = `${topR}px`;
+                document.getElementById('val-bot-start').textContent = `${botL}px`;
+                document.getElementById('val-bot-end').textContent = `${botR}px`;
+
+                const dTop = `M 0 0 L 204 0 L 204 ${topR} L 0 ${topL} Z`;
+                const dBottom = `M 0 80 L 204 80 L 204 ${80 - botR} L 0 ${80 - botL} Z`;
+
+                root.querySelectorAll('.svg-path-top').forEach(p => p.setAttribute('d', dTop));
+                root.querySelectorAll('.svg-path-bottom').forEach(p => p.setAttribute('d', dBottom));
+            }
+
+            rTopStart.addEventListener('input', updateDiagonals);
+            rTopEnd.addEventListener('input', updateDiagonals);
+            rBotStart.addEventListener('input', updateDiagonals);
+            rBotEnd.addEventListener('input', updateDiagonals);
+
+            // Cores & Contorno da Faixa Diagonal
+            document.getElementById('in-accent-color').addEventListener('input', (e) => {
+                const color = e.target.value;
+                root.style.setProperty('--accent-color', color);
+                root.querySelectorAll('.svg-path-top, .svg-path-bottom').forEach(p => p.setAttribute('fill', color));
+            });
+
+            document.getElementById('in-stripe-stroke-color').addEventListener('input', (e) => {
+                const color = e.target.value;
+                if (document.getElementById('chk-stripe-stroke').checked) {
+                    root.querySelectorAll('.svg-path-top, .svg-path-bottom').forEach(p => p.setAttribute('stroke', color));
+                }
+            });
+
+            document.getElementById('chk-stripe-stroke').addEventListener('change', (e) => {
+                const strokeColor = e.target.checked ? document.getElementById('in-stripe-stroke-color').value : 'none';
+                root.querySelectorAll('.svg-path-top, .svg-path-bottom').forEach(p => p.setAttribute('stroke', strokeColor));
+            });
+
+            // Bordas Gerais e Curvas
+            document.getElementById('in-border-color').addEventListener('input', (e) => {
+                root.style.setProperty('--border-color', e.target.value);
+            });
+
+            document.getElementById('range-height').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--box-min-height', val);
+                document.getElementById('val-height').textContent = val;
+            });
+
+            document.getElementById('range-box').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--box-radius', val);
+                document.getElementById('val-box').textContent = val;
+            });
+
+            document.getElementById('range-outer').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--outer-radius', val);
+                document.getElementById('val-outer').textContent = val;
+            });
+
+            document.getElementById('range-border').addEventListener('input', (e) => {
+                const val = `${e.target.value}px`;
+                root.style.setProperty('--border-width', val);
+                document.getElementById('val-border').textContent = val;
+            });
+
+            // Uploads de imagem
+            document.getElementById('in-logo').addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (evt) {
+                        root.querySelectorAll('.badge-logo-target').forEach(img => img.src = evt.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            document.getElementById('in-photo').addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (evt) {
+                        root.querySelectorAll('.out-photo').forEach(img => img.src = evt.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Fechar modal no ESC
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') crachaApp.closeZoomModal();
+            });
+
+            // Download PNG
+            document.getElementById('btn-download-img').addEventListener('click', () => {
+                const display = document.getElementById('badges-display');
+                html2canvas(display, { scale: 4, backgroundColor: null, useCORS: true }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'crachas-frente-verso.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            });
+        })();
+    </script>
+</div>
+<!-- Fim do Gerador de Crachá -->
