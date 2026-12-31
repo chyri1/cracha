@@ -1,5 +1,5 @@
 <!-- Início do Gerador de Crachá Profissional -->
-<div id="cracha-app">
+<div id="cracha-app" class="cracha-fullscreen">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
@@ -755,7 +755,232 @@
       color: var(--m3-on-surface);
       border: 1px solid color-mix(in srgb, var(--m3-outline) 50%, transparent);
     }
+
+    /* ============================================================
+       FULLSCREEN SOBRE O BLOG + TOPO + LIQUID GLASS (ESTILO HEALTH-DECK)
+       ============================================================ */
+    #cracha-app.cracha-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      margin: 0;
+      padding: 68px 16px 104px;
+      overflow-y: auto;
+      z-index: 9990;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-color) 20%, transparent), transparent 36%),
+        radial-gradient(circle at 88% 20%, #c4b5fd44, transparent 34%),
+        radial-gradient(circle at 20% 85%, #93c5fd44, transparent 38%),
+        #eef1f8;
+    }
+
+    #cracha-app .cracha-topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      z-index: 9995;
+    }
+
+    #cracha-app.cracha-fullscreen .cracha-topbar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 960px;
+    }
+
+    #cracha-app .cracha-topbar-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--m3-on-surface);
+      padding-left: 4px;
+    }
+
+    #cracha-app .cracha-fullscreen-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255,255,255,0.9));
+      background: var(--m3-primary-container);
+      color: var(--m3-on-primary-container);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    #cracha-app .cracha-fullscreen-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(0.96);
+    }
+
+    /* Botões de Exportação — Estilo 4 + Versão 2 (Liquid Specular Glass) */
+    #cracha-app .btn-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    #cracha-app button.action-btn {
+      padding: 15px 10px;
+      border-radius: 22px;
+      flex-direction: column;
+      gap: 4px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(255,255,255,0.52));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      color: var(--m3-on-surface);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 10px 24px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    #cracha-app button.action-btn:hover {
+      transform: translateY(-2px);
+      filter: none;
+      box-shadow:
+        0 14px 28px color-mix(in srgb, var(--accent-color) 22%, rgba(0,0,0,0.08)),
+        inset 0 2px 2px #fff;
+    }
+
+    #cracha-app button.action-btn .b-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    #cracha-app button.action-btn small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--m3-on-surface-var);
+    }
+
+    /* Barra Inferior Flutuante Estilo Health-Deck (Liquid Glass) */
+    #cracha-app .bottom-nav-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 6px 12px 0;
+      z-index: 9995;
+    }
+
+    #cracha-app.cracha-fullscreen .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    #cracha-app .bottom-nav {
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      width: 100%;
+      max-width: 460px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(246, 249, 253, 0.72);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 10px 30px color-mix(in srgb, var(--accent-color) 18%, rgba(0,0,0,0.12)),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 color-mix(in srgb, var(--accent-color) 10%, transparent);
+    }
+
+    #cracha-app .bottom-nav-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(25% - 2.5px);
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent-color) 20%, transparent),
+        color-mix(in srgb, var(--accent-color) 9%, transparent)
+      );
+      border: 1px solid color-mix(in srgb, var(--accent-color) 24%, transparent);
+      box-shadow:
+        0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 0.32s cubic-bezier(0.34, 1.32, 0.64, 1);
+      pointer-events: none;
+    }
+
+    #cracha-app .bottom-nav.tab-2 .bottom-nav-pill { transform: translateX(100%); }
+    #cracha-app .bottom-nav.tab-3 .bottom-nav-pill { transform: translateX(200%); }
+    #cracha-app .bottom-nav.tab-4 .bottom-nav-pill { transform: translateX(300%); }
+
+    #cracha-app .bottom-nav-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--m3-on-surface-var);
+      font-family: inherit;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    #cracha-app .bottom-nav-btn:active { transform: scale(0.95); }
+    #cracha-app .bottom-nav-btn.active { color: var(--accent-color); }
+
+    #cracha-app .bottom-nav-btn .ico {
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: transform 0.22s ease;
+    }
+    #cracha-app .bottom-nav-btn.active .ico { transform: translateY(-1px); }
+
+    #cracha-app .bottom-nav-btn .lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      #cracha-app .btn-grid { grid-template-columns: 1fr; }
+    }
   </style>
+
+  <!-- BARRA SUPERIOR FIXA COM MAXIMIZAR / MINIMIZAR -->
+  <div class="cracha-topbar">
+    <span class="cracha-topbar-title">🪪 Gerador de Crachá</span>
+    <button type="button" class="cracha-fullscreen-btn" id="btn-toggle-fullscreen" onclick="crachaApp.toggleFullscreen()" title="Alternar Tela Cheia / Modo Blog">🗗</button>
+  </div>
 
   <!-- PARTE 1: VISUALIZAÇÃO NO TOPO -->
   <div class="preview-wrapper">
@@ -880,14 +1105,6 @@
 
   <!-- PARTE 2: PAINEL EM ABAS -->
   <div class="panel-card">
-    
-    <!-- PRIMEIRA FILEIRA: ABAS PRINCIPAIS -->
-    <div class="nav-tabs-primary">
-      <button class="tab-btn active" onclick="crachaApp.switchMainTab('tab-frente', this)">👤 Frente</button>
-      <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-verso', this)">📋 Verso</button>
-      <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-design', this)">🎨 Design & Cores</button>
-      <button class="tab-btn" onclick="crachaApp.switchMainTab('tab-export', this)">🖨️ Exportar</button>
-    </div>
 
     <!-- ABA 1: FRENTE -->
     <div class="tab-content active" id="tab-frente">
@@ -1221,12 +1438,35 @@
         </div>
 
         <div class="btn-grid" style="grid-column: 1 / -1;">
-          <button class="action-btn btn-print" onclick="crachaApp.printBadges()">🖨️ Imprimir Crachás (Tamanho Real)</button>
-          <button class="action-btn btn-svg" onclick="crachaApp.downloadSVG()">⚡ Baixar SVG (Vetorial)</button>
-          <button class="action-btn btn-png" id="btn-download-img">🖼️ Baixar PNG</button>
+          <button class="action-btn btn-print" onclick="crachaApp.printBadges()"><span class="b-icon">🖨️</span>Imprimir / PDF<small>Tamanho Real</small></button>
+          <button class="action-btn btn-svg" onclick="crachaApp.downloadSVG()"><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+          <button class="action-btn btn-png" id="btn-download-img"><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- BARRA INFERIOR FLUTUANTE LIQUID GLASS (ESTILO HEALTH-DECK) -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" id="cracha-bottom-nav" role="tablist">
+      <div class="bottom-nav-pill"></div>
+      <button type="button" class="bottom-nav-btn active" data-tab-idx="1" onclick="crachaApp.switchMainTab('tab-frente', this, 1)">
+        <span class="ico">👤</span>
+        <span class="lbl">Frente</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="2" onclick="crachaApp.switchMainTab('tab-verso', this, 2)">
+        <span class="ico">📋</span>
+        <span class="lbl">Verso</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="3" onclick="crachaApp.switchMainTab('tab-design', this, 3)">
+        <span class="ico">🎨</span>
+        <span class="lbl">Design</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="4" onclick="crachaApp.switchMainTab('tab-export', this, 4)">
+        <span class="ico">🖨️</span>
+        <span class="lbl">Exportar</span>
+      </button>
+    </nav>
   </div>
 
   <script>
@@ -1236,11 +1476,24 @@
 
       // NAVEGAÇÃO ENTRE ABAS
       window.crachaApp = {
-        switchMainTab: function(tabId, btn) {
-          root.querySelectorAll('.nav-tabs-primary .tab-btn').forEach(b => b.classList.remove('active'));
+        switchMainTab: function(tabId, btn, idx) {
+          root.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
           root.querySelectorAll('.panel-card > .tab-content').forEach(c => c.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById(tabId).classList.add('active');
+          const nav = document.getElementById('cracha-bottom-nav');
+          if (nav) {
+            nav.classList.remove('tab-2', 'tab-3', 'tab-4');
+            if (idx && idx > 1) nav.classList.add('tab-' + idx);
+          }
+        },
+
+        toggleFullscreen: function() {
+          const isFs = root.classList.toggle('cracha-fullscreen');
+          const btn = document.getElementById('btn-toggle-fullscreen');
+          if (btn) btn.textContent = isFs ? '🗗' : '⛶';
+          document.body.style.overflow = isFs ? 'hidden' : '';
+          try { localStorage.setItem('cracha_fullscreen', isFs ? '1' : '0'); } catch (e) {}
         },
 
         switchSubTab: function(subTabId, btn) {
