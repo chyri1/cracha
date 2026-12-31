@@ -1556,21 +1556,28 @@
       window.crachaApp = {
         switchMainTab: function(tabId, btn, idx) {
           root.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
+          const prevActive = root.querySelector('.panel-card > .tab-content.active');
+          const prevHeight = prevActive ? prevActive.getBoundingClientRect().height : 0;
+          const panel = document.getElementById('cracha-panel-card');
+          const wasCollapsed = panel && panel.classList.contains('panel-collapsed');
+
           root.querySelectorAll('.panel-card > .tab-content').forEach(c => c.classList.remove('active'));
           btn.classList.add('active');
           const target = document.getElementById(tabId);
           target.classList.add('active');
 
-          // Se o painel estiver recolhido, expande suavemente para altura mínima
-          const panel = document.getElementById('cracha-panel-card');
-          if (panel && panel.classList.contains('panel-collapsed')) {
-            target.style.maxHeight = '0px';
+          // Mantém a altura escolhida pelo usuário; se estiver recolhido/muito baixo, abre só um pouco (140px)
+          const minPeek = 140;
+          if (panel && (wasCollapsed || prevHeight < minPeek)) {
+            target.style.maxHeight = (wasCollapsed ? 0 : prevHeight) + 'px';
             panel.classList.remove('panel-collapsed');
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
-                target.style.maxHeight = '160px';
+                target.style.maxHeight = minPeek + 'px';
               });
             });
+          } else if (prevActive && prevActive.style.maxHeight) {
+            target.style.maxHeight = prevActive.style.maxHeight;
           }
 
           const nav = document.getElementById('cracha-bottom-nav');
