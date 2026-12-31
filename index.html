@@ -3267,7 +3267,7 @@
               if (svg.classList.contains('diagonal-shape-top')) {
                 img.style.top = '-2px';
               } else {
-                img.style.bottom = '-2px';
+                img.style.top = 'calc(100% - 25mm + 2px)';
               }
               svg.parentNode.replaceChild(img, svg);
             });
