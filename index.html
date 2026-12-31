@@ -700,14 +700,84 @@
 
     #cracha-app .input-with-color input[type="color"],
     #cracha-app .control-group input[type="color"] {
-      width: 38px;
-      height: 36px;
-      padding: 2px;
-      border: 1px solid color-mix(in srgb, var(--m3-outline) 50%, transparent);
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
       cursor: pointer;
-      background: var(--m3-surface-low);
+      background: transparent;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    #cracha-app .input-with-color input[type="color"]:hover,
+    #cracha-app .control-group input[type="color"]:hover {
+      transform: scale(1.1);
+    }
+
+    #cracha-app .input-with-color input[type="color"]::-webkit-color-swatch-wrapper,
+    #cracha-app .control-group input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    #cracha-app .input-with-color input[type="color"]::-webkit-color-swatch,
+    #cracha-app .control-group input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 50%;
+    }
+
+    /* Seletor de cores em bolinhas (estilo study-vault) */
+    #cracha-app .color-presets {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    #cracha-app .cracha-swatch,
+    #cracha-app .cracha-swatch-picker {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    #cracha-app .cracha-swatch:hover,
+    #cracha-app .cracha-swatch-picker:hover {
+      transform: scale(1.1);
+    }
+
+    #cracha-app .cracha-swatch.active {
+      border-color: var(--m3-on-surface);
+      box-shadow: 0 0 0 2px #ffffff inset, 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    #cracha-app .cracha-swatch-picker {
+      background: var(--m3-surface-mid);
+      color: var(--m3-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cracha-app .cracha-swatch-picker input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
     }
 
     #cracha-app .control-group input[type="text"],
@@ -2388,6 +2458,36 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') crachaApp.closeZoomModal();
       });
+
+      // Presets de cor circulares estilo study-vault para a cor principal
+      const accentInput = document.getElementById('in-accent-color');
+      if (accentInput && !document.getElementById('cracha-accent-presets')) {
+        const presetWrap = document.createElement('div');
+        presetWrap.id = 'cracha-accent-presets';
+        presetWrap.className = 'color-presets';
+        const presetColors = ['#3b50c9', '#006495', '#0f766e', '#7c3aed', '#be123c', '#c2410c', '#1f2937'];
+        presetColors.forEach((col) => {
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'cracha-swatch' + (col.toLowerCase() === accentInput.value.toLowerCase() ? ' active' : '');
+          sw.style.background = col;
+          sw.title = col;
+          sw.addEventListener('click', () => {
+            presetWrap.querySelectorAll('.cracha-swatch').forEach(s => s.classList.remove('active'));
+            sw.classList.add('active');
+            accentInput.value = col;
+            accentInput.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+          presetWrap.appendChild(sw);
+        });
+        const customLbl = document.createElement('label');
+        customLbl.className = 'cracha-swatch-picker';
+        customLbl.title = 'Escolher cor personalizada';
+        customLbl.textContent = '+';
+        accentInput.parentNode.insertBefore(presetWrap, accentInput.nextSibling);
+        customLbl.appendChild(accentInput);
+        presetWrap.appendChild(customLbl);
+      }
 
       // Alça deslizável do painel (mouse e touch) + clique rápido para recolher/expandir
       (function setupPanelHandle() {
