@@ -3253,17 +3253,23 @@
               cloneSvg.setAttribute('height', '80');
               cloneSvg.setAttribute('preserveAspectRatio', 'none');
               const svgStr = new XMLSerializer().serializeToString(cloneSvg);
-              const img = clonedDoc.createElement('img');
-              img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-              img.style.position = 'absolute';
-              img.style.left = '-2px';
-              img.style.width = '55mm';
-              img.style.height = '25mm';
-              img.style.pointerEvents = 'none';
-              img.style.zIndex = '1';
-              img.style.display = 'block';
-              img.style.top = isTop ? '-2px' : '60.4mm';
-              svg.parentNode.replaceChild(img, svg);
+              const div = clonedDoc.createElement('div');
+              div.style.position = 'absolute';
+              div.style.left = '-2px';
+              div.style.right = '-2px';
+              div.style.width = 'calc(100% + 4px)';
+              div.style.height = '25mm';
+              div.style.pointerEvents = 'none';
+              div.style.zIndex = '1';
+              div.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}")`;
+              div.style.backgroundSize = '100% 100%';
+              div.style.backgroundRepeat = 'no-repeat';
+              if (isTop) {
+                div.style.top = '-2px';
+              } else {
+                div.style.bottom = '-2px';
+              }
+              svg.parentNode.replaceChild(div, svg);
             });
           }
         });
