@@ -2657,6 +2657,21 @@
         r.addEventListener('input', () => syncSliderFill(r));
       });
 
+      // Define título e favicon SVG da aba (funciona no navegador e no GitHub/Pages)
+      (function setPageMeta() {
+        if (!document.title || document.title === '') {
+          document.title = 'Gerador de Crachá Profissional';
+        }
+        if (!document.querySelector('link[rel="icon"]')) {
+          const link = document.createElement('link');
+          link.rel = 'icon';
+          link.type = 'image/svg+xml';
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="10" fill="#3b50c9"/><circle cx="23" cy="29" r="6" fill="#fff"/><path d="M14 44c1.6-4 4.8-6 9-6s7.4 2 9 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="39" y1="26" x2="50" y2="26" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="39" y1="35" x2="50" y2="35" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+          link.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+          document.head.appendChild(link);
+        }
+      })();
+
       // Fechar modal no ESC
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') crachaApp.closeZoomModal();
