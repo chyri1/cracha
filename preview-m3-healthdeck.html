@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview — Barra Liquid Glass (Estilo Health-Deck) + Cards Estilo 2</title>
+  <style>
+    :root {
+      --accent-color: #3b50c9;
+      --m3-primary-container: color-mix(in srgb, var(--accent-color) 18%, #ffffff);
+      --m3-on-primary-container: color-mix(in srgb, var(--accent-color) 85%, #000000);
+      --m3-on-surface: #1b1d24;
+      --m3-on-surface-var: #525666;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--m3-on-surface);
+      padding: 24px 16px 120px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-color) 28%, transparent), transparent 36%),
+        radial-gradient(circle at 88% 25%, #c4b5fd55, transparent 34%),
+        radial-gradient(circle at 20% 85%, #93c5fd55, transparent 38%),
+        radial-gradient(circle at 82% 88%, color-mix(in srgb, var(--accent-color) 22%, transparent), transparent 36%),
+        #eef1f8;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .header-bar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      padding: 14px 20px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-bar h1 { font-size: 1rem; font-weight: 700; }
+    .header-bar p { font-size: 0.78rem; color: var(--m3-on-surface-var); margin-top: 2px; }
+
+    .color-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 5px 12px 5px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.9);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--m3-on-surface-var);
+    }
+
+    .color-control input[type="color"] {
+      width: 26px; height: 26px; border: none; border-radius: 50%; cursor: pointer; background: none; padding: 0;
+    }
+
+    /* Botões de Exportação — Estilo 4 + Versão 2 (Liquid Specular Glass) */
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .btns button {
+      cursor: pointer;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--m3-on-surface);
+      background: linear-gradient(160deg, rgba(255,255,255,0.82), rgba(255,255,255,0.42));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 10px 24px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+    .btns button:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 30px color-mix(in srgb, var(--accent-color) 24%, rgba(0,0,0,0.08)),
+        inset 0 2px 2px #fff;
+    }
+    .btns button .b-icon { font-size: 1.25rem; }
+    .btns button small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--m3-on-surface-var);
+    }
+
+    /* Painel simulado */
+    .mock-panel {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      text-align: center;
+      color: var(--m3-on-surface-var);
+      font-size: 0.85rem;
+    }
+
+    /* ============================================================
+       BARRA FLUTUANTE ESTILO HEALTH-DECK (Android M3 + Liquid Glass)
+       ============================================================ */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(246, 249, 253, 0.72);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 10px 30px color-mix(in srgb, var(--accent-color) 18%, rgba(0,0,0,0.12)),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 color-mix(in srgb, var(--accent-color) 10%, transparent);
+    }
+
+    .bottom-nav-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(25% - 2.5px);
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent-color) 20%, transparent),
+        color-mix(in srgb, var(--accent-color) 9%, transparent)
+      );
+      border: 1px solid color-mix(in srgb, var(--accent-color) 24%, transparent);
+      box-shadow:
+        0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 0.32s cubic-bezier(0.34, 1.32, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .bottom-nav.tab-2 .bottom-nav-pill { transform: translateX(100%); }
+    .bottom-nav.tab-3 .bottom-nav-pill { transform: translateX(200%); }
+    .bottom-nav.tab-4 .bottom-nav-pill { transform: translateX(300%); }
+
+    .bottom-nav-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--m3-on-surface-var);
+      font-family: inherit;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .bottom-nav-btn:active { transform: scale(0.95); }
+
+    .bottom-nav-btn.active {
+      color: var(--accent-color);
+    }
+
+    .bottom-nav-btn .ico {
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: transform 0.22s ease;
+    }
+
+    .bottom-nav-btn.active .ico {
+      transform: translateY(-1px);
+    }
+
+    .bottom-nav-btn .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-bar">
+      <div>
+        <h1>Estilo 2 + Barra Liquid Glass (inspirada no Health-Deck)</h1>
+        <p>Clique nas abas na barra inferior para ver a pílula deslizando com efeito mola.</p>
+      </div>
+      <div class="color-control">
+        <input type="color" id="accent" value="#3b50c9" />
+        <span>Cor do Crachá</span>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button><span class="b-icon">🖨️</span>Imprimir / PDF<small>Pronto para A4</small></button>
+      <button><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+      <button><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
+    </div>
+
+    <div class="mock-panel" id="mock-panel">
+      Conteúdo da aba ativa: <strong>👤 Frente</strong>
+    </div>
+  </div>
+
+  <!-- Barra Flutuante Inferior Estilo Health-Deck -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" id="bottom-nav" role="tablist">
+      <div class="bottom-nav-pill"></div>
+      <button type="button" class="bottom-nav-btn active" data-idx="1" data-name="👤 Frente">
+        <span class="ico">👤</span>
+        <span class="lbl">Frente</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-idx="2" data-name="🗂️ Verso">
+        <span class="ico">🗂️</span>
+        <span class="lbl">Verso</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-idx="3" data-name="🎨 Estilo">
+        <span class="ico">🎨</span>
+        <span class="lbl">Estilo</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-idx="4" data-name="💾 Exportar">
+        <span class="ico">💾</span>
+        <span class="lbl">Exportar</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById('accent').addEventListener('input', (e) => {
+      document.documentElement.style.setProperty('--accent-color', e.target.value);
+    });
+
+    const nav = document.getElementById('bottom-nav');
+    const mockPanel = document.getElementById('mock-panel');
+    nav.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        nav.querySelectorAll('.bottom-nav-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        nav.classList.remove('tab-2', 'tab-3', 'tab-4');
+        const idx = btn.dataset.idx;
+        if (idx !== '1') nav.classList.add('tab-' + idx);
+        mockPanel.innerHTML = 'Conteúdo da aba ativa: <strong>' + btn.dataset.name + '</strong>';
+      });
+    });
+  </script>
+</body>
+</html>
