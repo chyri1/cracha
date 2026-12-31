@@ -579,6 +579,10 @@
       font-weight: 700;
       color: var(--m3-on-surface-var);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       transition: all 0.25s cubic-bezier(0.34, 1.32, 0.64, 1);
       text-align: center;
     }
@@ -1448,10 +1452,10 @@
       
       <!-- SEGUNDA FILEIRA DE NAVEGAÇÃO -->
       <div class="nav-tabs-sub">
-        <button class="sub-tab-btn active" onclick="crachaApp.switchSubTab('sub-brasao', this)">🏛️ Brasão & Textos</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-contornos', this)">🔤 Contorno Letras</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-faixa', this)">📐 Diagonais</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-medidas', this)">📏 Medidas</button>
+        <button class="sub-tab-btn active" onclick="crachaApp.switchSubTab('sub-brasao', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg> Brasão</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-contornos', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Contorno</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-faixa', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3,20 21,20 3,4"/></svg> Diagonais</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-medidas', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 6H3v12h18V6zM7 6v4M11 6v3M15 6v4M19 6v3"/></svg> Medidas</button>
       </div>
 
       <div style="padding: 14px 16px;">
