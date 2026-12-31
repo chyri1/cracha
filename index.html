@@ -1049,27 +1049,66 @@
     @media (max-width: 520px) {
       #cracha-app .btn-grid { grid-template-columns: 1fr; }
     }
+
+    #cracha-app .cracha-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #cracha-app .cracha-side-switch {
+      display: flex;
+      background: var(--m3-surface-low);
+      border: 1px solid color-mix(in srgb, var(--m3-outline) 35%, transparent);
+      border-radius: 9999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    #cracha-app .cracha-side-btn {
+      border: none;
+      background: transparent;
+      color: var(--m3-on-surface-var);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #cracha-app .cracha-side-btn.active {
+      background: var(--m3-primary-container);
+      color: var(--m3-on-primary-container);
+    }
+
+    #cracha-app .badges-display.view-front-only .badge-container-back,
+    #cracha-app .badges-display.view-back-only .badge-container-front {
+      display: none;
+    }
   </style>
 
-  <!-- BARRA SUPERIOR FIXA COM MAXIMIZAR / MINIMIZAR -->
+  <!-- BARRA SUPERIOR FIXA COM SELETOR DE LADO, ZOOM E MAXIMIZAR / MINIMIZAR -->
   <div class="cracha-topbar">
     <span class="cracha-topbar-title">🪪 Gerador de Crachá</span>
-    <button type="button" class="cracha-fullscreen-btn" id="btn-toggle-fullscreen" onclick="crachaApp.toggleFullscreen()" title="Alternar Tela Cheia / Modo Blog">🗗</button>
+    <div class="cracha-topbar-actions">
+      <div class="cracha-side-switch" role="group" aria-label="Mostrar lado do crachá">
+        <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)">Ambos</button>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('front', this)">Frente</button>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('back', this)">Verso</button>
+      </div>
+      <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.openZoomModal()" title="Visualizar com Zoom em Pop-up">🔍</button>
+      <button type="button" class="cracha-fullscreen-btn" id="btn-toggle-fullscreen" onclick="crachaApp.toggleFullscreen()" title="Alternar Tela Cheia / Modo Blog">🗗</button>
+    </div>
   </div>
 
   <!-- PARTE 1: VISUALIZAÇÃO NO TOPO -->
   <div class="preview-wrapper">
-    <div class="zoom-toolbar">
-      <button class="btn-open-popup" onclick="crachaApp.openZoomModal()">
-        🔍 Visualizar no Pop-up (Zoom e Alta Resolução)
-      </button>
-    </div>
-
     <!-- ÁREA DE CRACHÁS PRINCIPAL -->
     <div class="badges-display" id="badges-display">
       
       <!-- FRENTE -->
-      <div class="badge-container">
+      <div class="badge-container badge-container-front">
         <span class="badge-tag">Frente</span>
         <div class="badge-card" id="badge-front">
           
@@ -1105,7 +1144,7 @@
       </div>
 
       <!-- VERSO -->
-      <div class="badge-container">
+      <div class="badge-container badge-container-back">
         <span class="badge-tag">Verso</span>
         <div class="badge-card" id="badge-back">
           
@@ -1593,6 +1632,16 @@
           if (btn) btn.textContent = isFs ? '🗗' : '⛶';
           document.body.style.overflow = isFs ? 'hidden' : '';
           try { localStorage.setItem('cracha_fullscreen', isFs ? '1' : '0'); } catch (e) {}
+        },
+
+        setViewSide: function(mode, btn) {
+          root.querySelectorAll('.cracha-side-btn').forEach(b => b.classList.remove('active'));
+          if (btn) btn.classList.add('active');
+          const display = document.getElementById('badges-display');
+          if (!display) return;
+          display.classList.remove('view-front-only', 'view-back-only');
+          if (mode === 'front') display.classList.add('view-front-only');
+          else if (mode === 'back') display.classList.add('view-back-only');
         },
 
         switchSubTab: function(subTabId, btn) {
