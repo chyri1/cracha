@@ -648,7 +648,7 @@
 
     #cracha-app .panel-card > .tab-content {
       overflow-y: auto;
-      transition: max-height 0.2s ease, opacity 0.2s ease;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s ease, opacity 0.24s ease;
     }
 
     #cracha-app .sub-tab-content {
@@ -1558,7 +1558,21 @@
           root.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
           root.querySelectorAll('.panel-card > .tab-content').forEach(c => c.classList.remove('active'));
           btn.classList.add('active');
-          document.getElementById(tabId).classList.add('active');
+          const target = document.getElementById(tabId);
+          target.classList.add('active');
+
+          // Se o painel estiver recolhido, expande suavemente para altura mínima
+          const panel = document.getElementById('cracha-panel-card');
+          if (panel && panel.classList.contains('panel-collapsed')) {
+            target.style.maxHeight = '0px';
+            panel.classList.remove('panel-collapsed');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                target.style.maxHeight = '160px';
+              });
+            });
+          }
+
           const nav = document.getElementById('cracha-bottom-nav');
           if (nav) {
             nav.classList.remove('tab-2', 'tab-3', 'tab-4');
