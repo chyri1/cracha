@@ -2769,17 +2769,40 @@
         }
       })();
 
-      // Reexibe barra de zoom ao clicar em qualquer canto do modal
+      // Reexibe barra de zoom ao clicar ou mover o mouse, e zoom via rodinha/setas no modal
       const zoomModalEl = document.getElementById('zoom-modal');
       if (zoomModalEl) {
         zoomModalEl.addEventListener('click', () => {
           if (zoomModalEl.classList.contains('active')) crachaApp.resetZoomUiTimer();
         });
+        zoomModalEl.addEventListener('mousemove', () => {
+          if (zoomModalEl.classList.contains('active')) crachaApp.resetZoomUiTimer();
+        });
+        zoomModalEl.addEventListener('wheel', (e) => {
+          if (!zoomModalEl.classList.contains('active')) return;
+          e.preventDefault();
+          crachaApp.adjustZoom(e.deltaY < 0 ? 0.12 : -0.12);
+          crachaApp.resetZoomUiTimer();
+        }, { passive: false });
       }
 
-      // Fechar modal no ESC
+      // Fechar modal no ESC e dar zoom com as setas do teclado
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') crachaApp.closeZoomModal();
+        if (e.key === 'Escape') {
+          crachaApp.closeZoomModal();
+          return;
+        }
+        if (zoomModalEl && zoomModalEl.classList.contains('active')) {
+          if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            crachaApp.adjustZoom(0.12);
+            crachaApp.resetZoomUiTimer();
+          } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            crachaApp.adjustZoom(-0.12);
+            crachaApp.resetZoomUiTimer();
+          }
+        }
       });
 
       // Presets de cor circulares estilo study-vault para a cor principal
