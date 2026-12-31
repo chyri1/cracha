@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview — Opção D + Estilo 4 (4 versões M3 + Liquid Glass)</title>
+  <style>
+    :root {
+      --accent-color: #3b50c9;
+      --m3-primary-container: color-mix(in srgb, var(--accent-color) 18%, #ffffff);
+      --m3-on-primary-container: color-mix(in srgb, var(--accent-color) 85%, #000000);
+      --m3-on-surface: #1b1d24;
+      --m3-on-surface-var: #525666;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--m3-on-surface);
+      padding: 24px 16px 70px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent-color) 28%, transparent), transparent 36%),
+        radial-gradient(circle at 88% 25%, #c4b5fd55, transparent 34%),
+        radial-gradient(circle at 20% 85%, #93c5fd55, transparent 38%),
+        radial-gradient(circle at 82% 88%, color-mix(in srgb, var(--accent-color) 22%, transparent), transparent 36%),
+        #eef1f8;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header-bar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      padding: 14px 20px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-bar h1 { font-size: 1rem; font-weight: 700; }
+    .header-bar p { font-size: 0.78rem; color: var(--m3-on-surface-var); margin-top: 2px; }
+
+    .color-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 5px 12px 5px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.9);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--m3-on-surface-var);
+    }
+
+    .color-control input[type="color"] {
+      width: 26px; height: 26px; border: none; border-radius: 50%; cursor: pointer; background: none; padding: 0;
+    }
+
+    .demo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .demo-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .demo-title span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--m3-primary-container);
+      color: var(--m3-on-primary-container);
+    }
+
+    /* Estrutura base Opção D (abas) */
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .tabs button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--m3-on-surface-var);
+      padding: 9px 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border-radius: 9999px;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+    .tabs button .icon-pill {
+      padding: 4px 16px;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+    .tabs button.active {
+      color: var(--m3-on-surface);
+      font-weight: 700;
+    }
+
+    /* Estrutura base Estilo 4 (botões card) */
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .btns button {
+      cursor: pointer;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--m3-on-surface);
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+    .btns button .b-icon { font-size: 1.2rem; }
+    .btns button small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--m3-on-surface-var);
+    }
+    .btns button:hover { transform: translateY(-2px); }
+
+    /* ============================================================
+       VERSÃO 1: Frosted Tonal Floating (vidro fosco claro + M3)
+       ============================================================ */
+    .v1 .tabs {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      padding: 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .v1 .tabs button.active .icon-pill {
+      background: var(--m3-primary-container);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .v1 .btns button {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .v1 .btns button:hover {
+      background: color-mix(in srgb, var(--m3-primary-container) 78%, rgba(255,255,255,0.65));
+    }
+
+    /* ============================================================
+       VERSÃO 2: Liquid Specular Glass (borda reflexo + bolha ativa)
+       ============================================================ */
+    .v2 .tabs {
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.34));
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      padding: 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 12px 32px color-mix(in srgb, var(--accent-color) 16%, rgba(0,0,0,0.08)),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+    }
+    .v2 .tabs button.active {
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), color-mix(in srgb, var(--m3-primary-container) 80%, rgba(255,255,255,0.6)));
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-color) 18%, rgba(0,0,0,0.08)), inset 0 1px 0 #fff;
+    }
+    .v2 .btns button {
+      background: linear-gradient(160deg, rgba(255,255,255,0.82), rgba(255,255,255,0.42));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 10px 24px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+    }
+    .v2 .btns button:hover {
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--accent-color) 24%, rgba(0,0,0,0.08)), inset 0 2px 2px #fff;
+    }
+
+    /* ============================================================
+       VERSÃO 3: Tinted Accent Glass (vidro colorido pela --accent-color)
+       ============================================================ */
+    .v3 .tabs {
+      background: color-mix(in srgb, var(--accent-color) 16%, rgba(255,255,255,0.48));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      padding: 6px;
+      border-radius: 9999px;
+      border: 1px solid color-mix(in srgb, var(--accent-color) 26%, rgba(255,255,255,0.8));
+      box-shadow: 0 10px 28px color-mix(in srgb, var(--accent-color) 18%, rgba(0,0,0,0.06)), inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+    .v3 .tabs button.active .icon-pill {
+      background: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-color) 38%, transparent);
+    }
+    .v3 .btns button {
+      background: color-mix(in srgb, var(--accent-color) 12%, rgba(255,255,255,0.58));
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border-radius: 22px;
+      border: 1px solid color-mix(in srgb, var(--accent-color) 22%, rgba(255,255,255,0.85));
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-color) 14%, rgba(0,0,0,0.05)), inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+    .v3 .btns button:hover {
+      background: color-mix(in srgb, var(--accent-color) 22%, rgba(255,255,255,0.65));
+    }
+
+    /* ============================================================
+       VERSÃO 4: Dock Escuro Glass + Cards Tonais Claros (contraste alto)
+       ============================================================ */
+    .v4 .tabs {
+      background: rgba(24, 27, 38, 0.78);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      padding: 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .v4 .tabs button { color: rgba(255, 255, 255, 0.72); }
+    .v4 .tabs button.active { color: #ffffff; }
+    .v4 .tabs button.active .icon-pill {
+      background: color-mix(in srgb, var(--accent-color) 72%, #ffffff);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-color) 45%, transparent);
+    }
+    .v4 .btns button {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff;
+    }
+    .v4 .btns button.primary-card {
+      background: linear-gradient(155deg, color-mix(in srgb, var(--accent-color) 88%, #000), color-mix(in srgb, var(--accent-color) 92%, #fff));
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .v4 .btns button.primary-card small { color: rgba(255,255,255,0.82); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-bar">
+      <div>
+        <h1>Opção D + Estilo 4 — 4 versões M3 + Liquid Glass</h1>
+        <p>Clique nas abas para testar e troque a cor principal no seletor.</p>
+      </div>
+      <div class="color-control">
+        <input type="color" id="accent" value="#3b50c9" />
+        <span>Cor do Crachá</span>
+      </div>
+    </div>
+
+    <!-- VERSÃO 1 -->
+    <div class="demo-section v1">
+      <div class="demo-title">Versão 1 — Frosted Tonal Floating <span>suave e equilibrado</span></div>
+      <div class="tabs demo-tabs">
+        <button class="active"><span class="icon-pill">👤</span>Frente</button>
+        <button><span class="icon-pill">🗂️</span>Verso</button>
+        <button><span class="icon-pill">🎨</span>Estilo</button>
+        <button><span class="icon-pill">💾</span>Exportar</button>
+      </div>
+      <div class="btns">
+        <button><span class="b-icon">🖨️</span>Imprimir / PDF<small>Pronto para A4</small></button>
+        <button><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+        <button><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
+      </div>
+    </div>
+
+    <!-- VERSÃO 2 -->
+    <div class="demo-section v2">
+      <div class="demo-title">Versão 2 — Liquid Specular Glass <span>mais vidro e reflexo</span></div>
+      <div class="tabs demo-tabs">
+        <button class="active"><span class="icon-pill">👤</span>Frente</button>
+        <button><span class="icon-pill">🗂️</span>Verso</button>
+        <button><span class="icon-pill">🎨</span>Estilo</button>
+        <button><span class="icon-pill">💾</span>Exportar</button>
+      </div>
+      <div class="btns">
+        <button><span class="b-icon">🖨️</span>Imprimir / PDF<small>Pronto para A4</small></button>
+        <button><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+        <button><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
+      </div>
+    </div>
+
+    <!-- VERSÃO 3 -->
+    <div class="demo-section v3">
+      <div class="demo-title">Versão 3 — Tinted Accent Glass <span>vidro colorido dinâmico</span></div>
+      <div class="tabs demo-tabs">
+        <button class="active"><span class="icon-pill">👤</span>Frente</button>
+        <button><span class="icon-pill">🗂️</span>Verso</button>
+        <button><span class="icon-pill">🎨</span>Estilo</button>
+        <button><span class="icon-pill">💾</span>Exportar</button>
+      </div>
+      <div class="btns">
+        <button><span class="b-icon">🖨️</span>Imprimir / PDF<small>Pronto para A4</small></button>
+        <button><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+        <button><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
+      </div>
+    </div>
+
+    <!-- VERSÃO 4 -->
+    <div class="demo-section v4">
+      <div class="demo-title">Versão 4 — Dock Escuro Glass + Cards <span>alto contraste</span></div>
+      <div class="tabs demo-tabs">
+        <button class="active"><span class="icon-pill">👤</span>Frente</button>
+        <button><span class="icon-pill">🗂️</span>Verso</button>
+        <button><span class="icon-pill">🎨</span>Estilo</button>
+        <button><span class="icon-pill">💾</span>Exportar</button>
+      </div>
+      <div class="btns">
+        <button class="primary-card"><span class="b-icon">🖨️</span>Imprimir / PDF<small>Pronto para A4</small></button>
+        <button><span class="b-icon">📐</span>Baixar SVG<small>Vetor editável</small></button>
+        <button><span class="b-icon">🖼️</span>Baixar PNG<small>Alta resolução</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('accent').addEventListener('input', (e) => {
+      document.documentElement.style.setProperty('--accent-color', e.target.value);
+    });
+
+    document.querySelectorAll('.demo-tabs').forEach((group) => {
+      group.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
