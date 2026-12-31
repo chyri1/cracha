@@ -1318,6 +1318,17 @@
       white-space: nowrap;
     }
 
+    @media (max-width: 768px) {
+      #cracha-app .modal-overlay { padding: 0; }
+      #cracha-app .modal-card {
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        border-radius: 0;
+      }
+    }
+
     @media (max-width: 520px) {
       #cracha-app .btn-grid { grid-template-columns: 1fr; }
     }
