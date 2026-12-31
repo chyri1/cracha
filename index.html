@@ -1388,13 +1388,10 @@
 
     @media (max-width: 520px) {
       #cracha-app .btn-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    }
+
+    @media (max-width: 360px) {
       #cracha-app .topbar-title-prefix { display: none; }
-      #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn:not(.active) {
-        display: none;
-      }
-      #cracha-app .cracha-side-switch.side-open {
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-      }
     }
 
     #cracha-app .cracha-topbar-actions {
@@ -1405,26 +1402,49 @@
 
     #cracha-app .cracha-side-switch {
       display: flex;
-      background: var(--m3-surface-low);
-      border: 1px solid color-mix(in srgb, var(--m3-outline) 35%, transparent);
+      align-items: center;
+      background: var(--m3-primary-container);
+      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255,255,255,0.9));
       border-radius: 9999px;
-      padding: 2px;
+      padding: 0;
       gap: 2px;
+      transition: all 0.22s ease;
+    }
+
+    #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn:not(.active) {
+      display: none;
+    }
+
+    #cracha-app .cracha-side-switch.side-open {
+      padding: 2px;
+      background: var(--m3-surface-low);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
     }
 
     #cracha-app .cracha-side-btn {
       border: none;
       background: transparent;
       color: var(--m3-on-surface-var);
-      width: 34px;
-      height: 28px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      border-radius: 9999px;
+      border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s ease;
+    }
+
+    #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn.active {
+      color: var(--m3-on-primary-container);
+      background: transparent;
+    }
+
+    #cracha-app .cracha-side-switch.side-open .cracha-side-btn {
+      width: 32px;
+      height: 30px;
+      border-radius: 9999px;
     }
 
     #cracha-app .cracha-side-btn.active {
@@ -2065,7 +2085,7 @@
 
         setViewSide: function(mode, btn) {
           const sw = root.querySelector('.cracha-side-switch');
-          if (window.innerWidth <= 520 && sw && btn && btn.classList.contains('active') && !sw.classList.contains('side-open')) {
+          if (sw && btn && btn.classList.contains('active') && !sw.classList.contains('side-open')) {
             sw.classList.add('side-open');
             return;
           }
