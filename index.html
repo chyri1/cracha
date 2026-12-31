@@ -1086,6 +1086,11 @@
     #cracha-app .badges-display.view-back-only .badge-container-front {
       display: none;
     }
+
+    #cracha-app.cracha-fullscreen .badges-display {
+      transform-origin: top center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 
   <!-- BARRA SUPERIOR FIXA COM SELETOR DE LADO, ZOOM E MAXIMIZAR / MINIMIZAR -->
@@ -1642,6 +1647,29 @@
           display.classList.remove('view-front-only', 'view-back-only');
           if (mode === 'front') display.classList.add('view-front-only');
           else if (mode === 'back') display.classList.add('view-back-only');
+          if (typeof crachaApp.fitBadgeScale === 'function') {
+            requestAnimationFrame(() => crachaApp.fitBadgeScale());
+          }
+        },
+
+        fitBadgeScale: function(instant) {
+          const display = document.getElementById('badges-display');
+          const panel = document.getElementById('cracha-panel-card');
+          if (!display || !panel) return;
+          if (!root.classList.contains('cracha-fullscreen')) {
+            display.style.transform = '';
+            return;
+          }
+          const topBarBottom = 68;
+          const panelRect = panel.getBoundingClientRect();
+          const availH = Math.max(180, panelRect.top - topBarBottom - 24);
+          const availW = Math.max(240, window.innerWidth - 48);
+          const isSingle = display.classList.contains('view-front-only') || display.classList.contains('view-back-only');
+          const baseW = isSingle ? 210 : 445;
+          const baseH = 345;
+          const scale = Math.max(0.75, Math.min(1.75, Math.min(availH / baseH, availW / baseW)));
+          display.style.transition = instant ? 'none' : '';
+          display.style.transform = `scale(${scale.toFixed(3)})`;
         },
 
         switchSubTab: function(subTabId, btn) {
@@ -2293,6 +2321,7 @@
             panel.classList.remove('panel-collapsed');
             active.style.maxHeight = next + 'px';
           }
+          crachaApp.fitBadgeScale(true);
         };
 
         const onEnd = () => {
@@ -2305,7 +2334,11 @@
             panel.classList.toggle('panel-collapsed', willCollapse);
             if (active) active.style.maxHeight = willCollapse ? '0px' : '';
           }
+          setTimeout(() => crachaApp.fitBadgeScale(false), 60);
         };
+
+        window.addEventListener('resize', () => crachaApp.fitBadgeScale(true));
+        setTimeout(() => crachaApp.fitBadgeScale(false), 120);
 
         handle.addEventListener('mousedown', (e) => { onStart(e.clientY); e.preventDefault(); });
         window.addEventListener('mousemove', (e) => onMove(e.clientY));
