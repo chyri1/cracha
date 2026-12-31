@@ -780,6 +780,105 @@
       cursor: pointer;
     }
 
+    /* Pop-up Liquid Glass próprio para escolha de cores */
+    #cracha-color-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      padding: 16px;
+    }
+    #cracha-color-modal.active { display: flex; }
+    .cracha-cp-card {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18), inset 0 1px 0 #fff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .cracha-cp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--m3-on-surface);
+    }
+    .cracha-cp-preview {
+      height: 44px;
+      border-radius: 14px;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .cracha-cp-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--m3-on-surface-var);
+      text-transform: uppercase;
+    }
+    .cracha-cp-row input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .cracha-cp-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #1b1d24;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .cracha-cp-hue {
+      background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00) !important;
+    }
+    .cracha-cp-hex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cracha-cp-hex-row input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #d0d5e2;
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1b1d24;
+    }
+    .cracha-cp-apply {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 9999px;
+      background: var(--accent-color);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
     #cracha-app .control-group input[type="text"],
     #cracha-app .control-group input[type="file"] {
       width: 100%;
@@ -2488,6 +2587,118 @@
         customLbl.appendChild(accentInput);
         presetWrap.appendChild(customLbl);
       }
+
+      // Pop-up Liquid Glass próprio para escolha de cores (sem seletor nativo do sistema)
+      (function setupCustomColorModal() {
+        const modal = document.createElement('div');
+        modal.id = 'cracha-color-modal';
+        modal.innerHTML = `
+          <div class="cracha-cp-card" onclick="event.stopPropagation()">
+            <div class="cracha-cp-head">
+              <span>Escolher cor</span>
+              <button type="button" id="cp-close" style="border:none;background:none;font-size:1.1rem;cursor:pointer;color:#525666;">✕</button>
+            </div>
+            <div class="cracha-cp-preview" id="cp-preview"></div>
+            <div class="cracha-cp-row">
+              <span>Matiz</span>
+              <input type="range" id="cp-h" class="cracha-cp-hue" min="0" max="360" value="230">
+            </div>
+            <div class="cracha-cp-row">
+              <span>Saturação</span>
+              <input type="range" id="cp-s" min="0" max="100" value="58" style="background:linear-gradient(to right,#888,#3b50c9);">
+            </div>
+            <div class="cracha-cp-row">
+              <span>Brilho</span>
+              <input type="range" id="cp-l" min="0" max="100" value="51" style="background:linear-gradient(to right,#000,#3b50c9,#fff);">
+            </div>
+            <div class="cracha-cp-hex-row">
+              <input type="text" id="cp-hex" maxlength="7" value="#3B50C9">
+              <button type="button" class="cracha-cp-apply" id="cp-apply">Aplicar</button>
+            </div>
+          </div>`;
+        root.appendChild(modal);
+
+        let activeInput = null;
+        const hEl = modal.querySelector('#cp-h');
+        const sEl = modal.querySelector('#cp-s');
+        const lEl = modal.querySelector('#cp-l');
+        const hexEl = modal.querySelector('#cp-hex');
+        const prevEl = modal.querySelector('#cp-preview');
+
+        const hslToHex = (h, s, l) => {
+          s /= 100; l /= 100;
+          const k = n => (n + h / 30) % 12;
+          const a = s * Math.min(l, 1 - l);
+          const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+          return '#' + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+        };
+
+        const hexToHsl = (hex) => {
+          hex = (hex || '#3b50c9').replace('#', '');
+          if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+          const r = parseInt(hex.slice(0, 2), 16) / 255;
+          const g = parseInt(hex.slice(2, 4), 16) / 255;
+          const b = parseInt(hex.slice(4, 6), 16) / 255;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          let h = 0, s = 0, l = (max + min) / 2;
+          if (max !== min) {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+            else if (max === g) h = ((b - r) / d + 2) * 60;
+            else h = ((r - g) / d + 4) * 60;
+          }
+          return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
+        };
+
+        const syncFromSliders = () => {
+          const hex = hslToHex(+hEl.value, +sEl.value, +lEl.value);
+          prevEl.style.background = hex;
+          hexEl.value = hex.toUpperCase();
+          sEl.style.background = `linear-gradient(to right, hsl(${hEl.value},0%,50%), hsl(${hEl.value},100%,50%))`;
+          lEl.style.background = `linear-gradient(to right, #000, hsl(${hEl.value},${sEl.value}%,50%), #fff)`;
+          if (activeInput) {
+            activeInput.value = hex;
+            activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        };
+
+        const openFor = (input) => {
+          activeInput = input;
+          const [h, s, l] = hexToHsl(input.value);
+          hEl.value = h; sEl.value = s; lEl.value = l;
+          syncFromSliders();
+          modal.classList.add('active');
+        };
+
+        const close = () => { modal.classList.remove('active'); activeInput = null; };
+
+        hEl.addEventListener('input', syncFromSliders);
+        sEl.addEventListener('input', syncFromSliders);
+        lEl.addEventListener('input', syncFromSliders);
+        hexEl.addEventListener('input', () => {
+          if (/^#[0-9a-fA-F]{6}$/.test(hexEl.value)) {
+            const [h, s, l] = hexToHsl(hexEl.value);
+            hEl.value = h; sEl.value = s; lEl.value = l;
+            prevEl.style.background = hexEl.value;
+            if (activeInput) {
+              activeInput.value = hexEl.value;
+              activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+        });
+
+        modal.querySelector('#cp-close').addEventListener('click', close);
+        modal.querySelector('#cp-apply').addEventListener('click', close);
+        modal.addEventListener('click', close);
+
+        root.querySelectorAll('input[type="color"]').forEach((inp) => {
+          inp.addEventListener('click', (e) => {
+            e.preventDefault();
+            openFor(inp);
+          });
+        });
+      })();
 
       // Alça deslizável do painel (mouse e touch) + clique rápido para recolher/expandir
       (function setupPanelHandle() {
