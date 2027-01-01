@@ -1403,12 +1403,14 @@
     #cracha-app .cracha-side-switch {
       display: flex;
       align-items: center;
+      height: 36px;
+      box-sizing: border-box;
       background: var(--m3-primary-container);
       border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255,255,255,0.9));
       border-radius: 9999px;
       padding: 0;
       gap: 2px;
-      transition: all 0.22s ease;
+      transition: background 0.22s ease, box-shadow 0.22s ease, padding 0.22s ease;
     }
 
     #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn:not(.active) {
@@ -1425,15 +1427,15 @@
       border: none;
       background: transparent;
       color: var(--m3-on-surface-var);
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 100%;
       padding: 0;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     #cracha-app .cracha-side-switch:not(.side-open) .cracha-side-btn.active {
@@ -1443,7 +1445,7 @@
 
     #cracha-app .cracha-side-switch.side-open .cracha-side-btn {
       width: 32px;
-      height: 30px;
+      height: 100%;
       border-radius: 9999px;
     }
 
