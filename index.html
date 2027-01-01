@@ -1361,10 +1361,10 @@
     }
 
     #cracha-app .popup-zoom-controls {
-      position: absolute !important;
+      position: sticky !important;
       top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      align-self: center;
+      z-index: 30;
       margin-bottom: 0 !important;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -1372,7 +1372,7 @@
     #cracha-app .popup-zoom-controls.zoom-ui-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, -10px);
+      transform: translateY(-10px);
     }
 
     #cracha-app .modal-scroll-wrapper {
@@ -3376,24 +3376,35 @@
           crachaApp.resetZoomUiTimer();
         }, { passive: false });
 
-        // Arrastar com o mouse (botão esquerdo) para mover o crachá no modal de zoom
+        // Arrastar livre (translate) com o mouse (botão esquerdo) no modal de zoom
         (function setupModalPan() {
           const scroller = zoomModalEl.querySelector('.modal-body');
-          if (!scroller) return;
-          let panning = false, sx = 0, sy = 0, sl = 0, st = 0;
+          const stage = document.getElementById('modal-badges-stage');
+          if (!scroller || !stage) return;
+          let panning = false, sx = 0, sy = 0, px = 0, py = 0, curX = 0, curY = 0;
+          const applyStage = () => {
+            stage.style.transition = 'none';
+            stage.style.transform = `translate(${curX}px, ${curY}px) scale(${currentZoom})`;
+          };
+          const origReset = crachaApp.resetZoom;
+          crachaApp.resetZoom = function() {
+            curX = 0; curY = 0;
+            origReset();
+            applyStage();
+          };
           scroller.style.cursor = 'grab';
           scroller.addEventListener('mousedown', (e) => {
             if (e.button !== 0 || e.target.closest('button')) return;
             panning = true;
             sx = e.clientX; sy = e.clientY;
-            sl = scroller.scrollLeft; st = scroller.scrollTop;
+            px = curX; py = curY;
             scroller.style.cursor = 'grabbing';
-            e.preventDefault();
           });
           window.addEventListener('mousemove', (e) => {
             if (!panning) return;
-            scroller.scrollLeft = sl - (e.clientX - sx);
-            scroller.scrollTop = st - (e.clientY - sy);
+            curX = px + (e.clientX - sx);
+            curY = py + (e.clientY - sy);
+            applyStage();
           });
           window.addEventListener('mouseup', () => {
             if (!panning) return;
