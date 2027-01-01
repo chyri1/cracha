@@ -2944,6 +2944,14 @@
         }, { passive: false });
       }
 
+      // Fecha o seletor de lado (Ambos/Frente/Verso) ao clicar fora
+      document.addEventListener('click', (e) => {
+        const sw = root.querySelector('.cracha-side-switch.side-open');
+        if (sw && !sw.contains(e.target)) {
+          sw.classList.remove('side-open');
+        }
+      });
+
       // Fechar modal no ESC e dar zoom com as setas do teclado
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
