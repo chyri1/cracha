@@ -1,6 +1,7 @@
 <!-- Início do Gerador de Crachá Profissional -->
 <div id="cracha-app" class="cracha-fullscreen">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
     #cracha-app {
@@ -12,7 +13,7 @@
       --accent-color: #3b50c9;
       --stripe-stroke: none;
       --stripe-stroke-width: 1.5px;
-      
+
       /* Tipografia e Cores */
       --text-color-labels: #555555;
       --text-color-logo: #000000;
@@ -50,8 +51,8 @@
       --m3-on-surface: #1b1d24;
       --m3-on-surface-var: #525666;
       --m3-outline: color-mix(in srgb, var(--accent-color) 18%, #c9cdd9);
-      --m3-shadow-sm: 0 2px 10px color-mix(in srgb, var(--accent-color) 8%, rgba(0,0,0,0.06));
-      --m3-shadow-md: 0 8px 28px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.08));
+      --m3-shadow-sm: 0 2px 10px color-mix(in srgb, var(--accent-color) 8%, rgba(0, 0, 0, 0.06));
+      --m3-shadow-md: 0 8px 28px color-mix(in srgb, var(--accent-color) 12%, rgba(0, 0, 0, 0.08));
 
       width: 100%;
       max-width: 100%;
@@ -149,7 +150,7 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
       background-clip: padding-box;
       flex-shrink: 0;
       overflow: hidden;
@@ -399,7 +400,7 @@
       height: 92vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.28);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
       overflow: hidden;
     }
 
@@ -566,7 +567,7 @@
       padding: 5px;
       margin-bottom: 12px;
       gap: 4px;
-      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)), inset 0 1px 0 #fff;
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-color) 12%, rgba(0, 0, 0, 0.06)), inset 0 1px 0 #fff;
     }
 
     #cracha-app .sub-tab-btn {
@@ -591,7 +592,7 @@
       background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 20%, transparent), color-mix(in srgb, var(--accent-color) 9%, transparent));
       color: var(--accent-color);
       border-color: color-mix(in srgb, var(--accent-color) 24%, transparent);
-      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent), inset 0 1px 0 rgba(255,255,255,0.8);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     #cracha-app .tab-content {
@@ -609,6 +610,7 @@
         opacity: 0;
         transform: translateY(10px) scale(0.99);
       }
+
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -647,7 +649,7 @@
       background: var(--accent-color);
     }
 
-    #cracha-app .panel-card.panel-collapsed > .tab-content.active {
+    #cracha-app .panel-card.panel-collapsed>.tab-content.active {
       max-height: 0 !important;
       padding-top: 0;
       padding-bottom: 0;
@@ -655,7 +657,7 @@
       opacity: 0;
     }
 
-    #cracha-app .panel-card > .tab-content {
+    #cracha-app .panel-card>.tab-content {
       overflow-y: auto;
       transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding 0.28s ease, opacity 0.24s ease;
     }
@@ -675,6 +677,9 @@
     }
 
     #cracha-app .control-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       margin-bottom: 4px;
     }
 
@@ -793,7 +798,11 @@
       z-index: 100000;
       padding: 16px;
     }
-    #cracha-app #cracha-color-modal.active { display: flex; }
+
+    #cracha-app #cracha-color-modal.active {
+      display: flex;
+    }
+
     #cracha-app #cracha-color-modal .cracha-cp-card {
       width: 100%;
       max-width: 340px;
@@ -802,13 +811,14 @@
       -webkit-backdrop-filter: blur(24px) saturate(185%);
       border-radius: 28px;
       border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 22px 54px rgba(0,0,0,0.22), inset 0 1px 0 #fff;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.22), inset 0 1px 0 #fff;
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       font-family: inherit;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-head {
       display: flex;
       align-items: center;
@@ -817,6 +827,7 @@
       font-weight: 700;
       color: var(--m3-on-surface);
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-close {
       width: 36px;
       height: 36px;
@@ -831,33 +842,39 @@
       justify-content: center;
       transition: background 0.18s ease;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-close:hover {
       background: var(--m3-surface-high);
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-top-row {
       display: flex;
       align-items: center;
       gap: 14px;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-preview {
       width: 52px;
       height: 52px;
       border-radius: 16px;
-      border: 2px solid rgba(0,0,0,0.08);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       flex-shrink: 0;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-hex-wrap {
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-hex-wrap label {
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--m3-on-surface-var);
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-hex-wrap input {
       width: 100%;
       padding: 10px 14px;
@@ -870,10 +887,12 @@
       color: var(--m3-on-surface);
       outline: none;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-hex-wrap input:focus {
       border-color: var(--accent-color);
       background: #fff;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-row {
       display: flex;
       flex-direction: column;
@@ -882,6 +901,7 @@
       font-weight: 700;
       color: var(--m3-on-surface-var);
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-row input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -891,6 +911,7 @@
       outline: none;
       cursor: pointer;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-row input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -899,11 +920,13 @@
       border-radius: 50%;
       background: #ffffff;
       border: 2px solid var(--m3-on-surface);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-hue {
       background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00) !important;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-footer {
       display: flex;
       align-items: center;
@@ -911,6 +934,7 @@
       gap: 10px;
       margin-top: 4px;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-sys {
       padding: 10px 16px;
       border-radius: 9999px;
@@ -921,6 +945,7 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
+
     #cracha-app #cracha-color-modal .cracha-cp-apply {
       padding: 10px 22px;
       border: none;
@@ -987,13 +1012,11 @@
       width: 100%;
       height: 12px;
       border-radius: 9999px;
-      background: linear-gradient(
-        to right,
-        var(--accent-color) 0%,
-        var(--accent-color) var(--pct, 50%),
-        color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) var(--pct, 50%),
-        color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) 100%
-      );
+      background: linear-gradient(to right,
+          var(--accent-color) 0%,
+          var(--accent-color) var(--pct, 50%),
+          color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) var(--pct, 50%),
+          color-mix(in srgb, var(--accent-color) 16%, #e4e8f3) 100%);
       outline: none;
       margin-top: 6px;
       cursor: pointer;
@@ -1007,7 +1030,7 @@
       border-radius: 9999px;
       background: var(--accent-color);
       cursor: pointer;
-      box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(0,0,0,0.2);
+      box-shadow: 0 0 0 3px #ffffff, 0 2px 6px rgba(0, 0, 0, 0.2);
       transition: transform 0.18s cubic-bezier(0.34, 1.32, 0.64, 1);
     }
 
@@ -1118,7 +1141,7 @@
       flex-direction: column;
     }
 
-    #cracha-app.cracha-fullscreen .panel-card > .tab-content.active {
+    #cracha-app.cracha-fullscreen .panel-card>.tab-content.active {
       max-height: calc(58vh - 28px);
       overflow-y: auto;
     }
@@ -1160,7 +1183,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255,255,255,0.9));
+      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255, 255, 255, 0.9));
       background: var(--m3-primary-container);
       color: var(--m3-on-primary-container);
       font-size: 1rem;
@@ -1188,13 +1211,13 @@
       border-radius: 22px;
       flex-direction: column;
       gap: 4px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.88), rgba(255,255,255,0.52));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.52));
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       color: var(--m3-on-surface);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow:
-        0 10px 24px color-mix(in srgb, var(--accent-color) 12%, rgba(0,0,0,0.06)),
+        0 10px 24px color-mix(in srgb, var(--accent-color) 12%, rgba(0, 0, 0, 0.06)),
         inset 0 2px 2px rgba(255, 255, 255, 0.95),
         inset 0 -2px 4px rgba(0, 0, 0, 0.04);
     }
@@ -1203,7 +1226,7 @@
       transform: translateY(-2px);
       filter: none;
       box-shadow:
-        0 14px 28px color-mix(in srgb, var(--accent-color) 22%, rgba(0,0,0,0.08)),
+        0 14px 28px color-mix(in srgb, var(--accent-color) 22%, rgba(0, 0, 0, 0.08)),
         inset 0 2px 2px #fff;
     }
 
@@ -1251,7 +1274,7 @@
       -webkit-backdrop-filter: blur(22px) saturate(185%);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
-        0 10px 30px color-mix(in srgb, var(--accent-color) 18%, rgba(0,0,0,0.12)),
+        0 10px 30px color-mix(in srgb, var(--accent-color) 18%, rgba(0, 0, 0, 0.12)),
         0 2px 8px rgba(0, 0, 0, 0.06),
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
         inset 0 -1px 0 color-mix(in srgb, var(--accent-color) 10%, transparent);
@@ -1264,11 +1287,9 @@
       width: calc(25% - 2.5px);
       height: calc(100% - 10px);
       border-radius: 999px;
-      background: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--accent-color) 20%, transparent),
-        color-mix(in srgb, var(--accent-color) 9%, transparent)
-      );
+      background: linear-gradient(135deg,
+          color-mix(in srgb, var(--accent-color) 20%, transparent),
+          color-mix(in srgb, var(--accent-color) 9%, transparent));
       border: 1px solid color-mix(in srgb, var(--accent-color) 24%, transparent);
       box-shadow:
         0 2px 10px color-mix(in srgb, var(--accent-color) 14%, transparent),
@@ -1277,9 +1298,17 @@
       pointer-events: none;
     }
 
-    #cracha-app .bottom-nav.tab-2 .bottom-nav-pill { transform: translateX(100%); }
-    #cracha-app .bottom-nav.tab-3 .bottom-nav-pill { transform: translateX(200%); }
-    #cracha-app .bottom-nav.tab-4 .bottom-nav-pill { transform: translateX(300%); }
+    #cracha-app .bottom-nav.tab-2 .bottom-nav-pill {
+      transform: translateX(100%);
+    }
+
+    #cracha-app .bottom-nav.tab-3 .bottom-nav-pill {
+      transform: translateX(200%);
+    }
+
+    #cracha-app .bottom-nav.tab-4 .bottom-nav-pill {
+      transform: translateX(300%);
+    }
 
     #cracha-app .bottom-nav-btn {
       position: relative;
@@ -1300,15 +1329,23 @@
       transition: color 0.2s ease, transform 0.15s ease;
     }
 
-    #cracha-app .bottom-nav-btn:active { transform: scale(0.95); }
-    #cracha-app .bottom-nav-btn.active { color: var(--accent-color); }
+    #cracha-app .bottom-nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    #cracha-app .bottom-nav-btn.active {
+      color: var(--accent-color);
+    }
 
     #cracha-app .bottom-nav-btn .ico {
       font-size: 1.15rem;
       line-height: 1;
       transition: transform 0.22s ease;
     }
-    #cracha-app .bottom-nav-btn.active .ico { transform: translateY(-1px); }
+
+    #cracha-app .bottom-nav-btn.active .ico {
+      transform: translateY(-1px);
+    }
 
     #cracha-app .bottom-nav-btn .lbl {
       font-size: 0.7rem;
@@ -1350,11 +1387,27 @@
       transform-origin: center center !important;
     }
 
+    @keyframes crachaSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    #cracha-app .m3-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 4px solid color-mix(in srgb, var(--accent-color) 18%, transparent);
+      border-top-color: var(--accent-color);
+      animation: crachaSpin 0.8s linear infinite;
+    }
+
     @media (max-width: 768px) {
       #cracha-app .modal-overlay {
         padding: 0;
         align-items: flex-start;
       }
+
       #cracha-app .modal-card {
         width: 100vw;
         max-width: none;
@@ -1362,20 +1415,24 @@
         height: 100dvh;
         border-radius: 0;
       }
+
       #cracha-app .modal-body {
         padding: 0;
         overflow: auto;
         -webkit-overflow-scrolling: touch;
       }
+
       #cracha-app .modal-scroll-wrapper {
         align-items: flex-start;
         justify-content: safe center;
         padding: 68px 16px 40px;
       }
+
       #cracha-app #cracha-export-preview-modal {
         padding: 0 !important;
         align-items: flex-start !important;
       }
+
       #cracha-app #cracha-export-preview-modal .cracha-ep-card {
         width: 100vw !important;
         max-width: none !important;
@@ -1387,11 +1444,16 @@
     }
 
     @media (max-width: 520px) {
-      #cracha-app .btn-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      #cracha-app .btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
     }
 
     @media (max-width: 360px) {
-      #cracha-app .topbar-title-prefix { display: none; }
+      #cracha-app .topbar-title-prefix {
+        display: none;
+      }
     }
 
     #cracha-app .cracha-topbar-actions {
@@ -1406,7 +1468,7 @@
       height: 36px;
       box-sizing: border-box;
       background: var(--m3-primary-container);
-      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255,255,255,0.9));
+      border: 1px solid color-mix(in srgb, var(--accent-color) 20%, rgba(255, 255, 255, 0.9));
       border-radius: 9999px;
       padding: 0;
       gap: 2px;
@@ -1466,8 +1528,15 @@
     }
 
     @keyframes crachaSideFade {
-      from { opacity: 0; transform: scale(0.95) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     #cracha-app.cracha-fullscreen .badges-display {
@@ -1483,27 +1552,68 @@
 
   <!-- BARRA SUPERIOR FIXA COM SELETOR DE LADO, ZOOM E MAXIMIZAR / MINIMIZAR -->
   <div class="cracha-topbar">
-    <span class="cracha-topbar-title" style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color);flex-shrink:0;"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8"/><line x1="14.5" y1="10" x2="18.5" y2="10"/><line x1="14.5" y1="13.5" x2="18.5" y2="13.5"/></svg><span><span class="topbar-title-prefix">Gerador de </span>Crachá</span></span>
+    <span class="cracha-topbar-title" style="display:inline-flex;align-items:center;gap:7px;white-space:nowrap;"><svg
+        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color);flex-shrink:0;">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <circle cx="9" cy="11" r="2" />
+        <path d="M6 16c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8" />
+        <line x1="14.5" y1="10" x2="18.5" y2="10" />
+        <line x1="14.5" y1="13.5" x2="18.5" y2="13.5" />
+      </svg><span><span class="topbar-title-prefix">Gerador de </span>Crachá</span></span>
     <div class="cracha-topbar-actions">
       <div class="cracha-side-switch" role="group" aria-label="Mostrar lado do crachá">
-        <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)" title="Ambos os lados" aria-label="Ambos os lados">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="2"/><rect x="13" y="4" width="8.5" height="16" rx="2"/></svg>
+        <button type="button" class="cracha-side-btn active" onclick="crachaApp.setViewSide('both', this)"
+          title="Ambos os lados" aria-label="Ambos os lados">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4" width="8.5" height="16" rx="2" />
+            <rect x="13" y="4" width="8.5" height="16" rx="2" />
+          </svg>
         </button>
-        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('front', this)" title="Apenas Frente" aria-label="Apenas Frente">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><circle cx="12" cy="10" r="2.2"/><path d="M9 16c.8-1.4 2-2 3-2s2.2.6 3 2"/></svg>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('front', this)"
+          title="Apenas Frente" aria-label="Apenas Frente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2.2" />
+            <circle cx="12" cy="10" r="2.2" />
+            <path d="M9 16c.8-1.4 2-2 3-2s2.2.6 3 2" />
+          </svg>
         </button>
-        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('back', this)" title="Apenas Verso" aria-label="Apenas Verso">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><line x1="9" y1="8.5" x2="15" y2="8.5"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15.5" x2="13.5" y2="15.5"/></svg>
+        <button type="button" class="cracha-side-btn" onclick="crachaApp.setViewSide('back', this)" title="Apenas Verso"
+          aria-label="Apenas Verso">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2.2" />
+            <line x1="9" y1="8.5" x2="15" y2="8.5" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+            <line x1="9" y1="15.5" x2="13.5" y2="15.5" />
+          </svg>
         </button>
       </div>
-      <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.resetAll()" title="Resetar tudo para o padrão" aria-label="Resetar para o padrão">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+      <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.resetAll()"
+        title="Resetar tudo para o padrão" aria-label="Resetar para o padrão">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <polyline points="3 3 3 8 8 8" />
+        </svg>
       </button>
-      <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.openZoomModal()" title="Visualizar com Zoom em Pop-up" aria-label="Zoom">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <button type="button" class="cracha-fullscreen-btn" onclick="crachaApp.openZoomModal()"
+        title="Visualizar com Zoom em Pop-up" aria-label="Zoom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          <line x1="11" y1="8" x2="11" y2="14" />
+          <line x1="8" y1="11" x2="14" y2="11" />
+        </svg>
       </button>
-      <button type="button" class="cracha-fullscreen-btn" id="btn-toggle-fullscreen" onclick="crachaApp.toggleFullscreen()" title="Alternar Tela Cheia / Modo Blog" aria-label="Alternar Tela Cheia">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+      <button type="button" class="cracha-fullscreen-btn" id="btn-toggle-fullscreen"
+        onclick="crachaApp.toggleFullscreen()" title="Alternar Tela Cheia / Modo Blog" aria-label="Alternar Tela Cheia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z" />
+        </svg>
       </button>
     </div>
   </div>
@@ -1512,38 +1622,45 @@
   <div class="preview-wrapper">
     <!-- ÁREA DE CRACHÁS PRINCIPAL -->
     <div class="badges-display" id="badges-display">
-      
+
       <!-- FRENTE -->
       <div class="badge-container badge-container-front">
         <span class="badge-tag">Frente</span>
         <div class="badge-card" id="badge-front">
-          
+
           <!-- Faixa Diagonal Topo (Padrão: Esq 30px, Dir 7px, sem contorno por padrão) -->
           <svg class="diagonal-shape-top" viewBox="0 0 204 80" preserveAspectRatio="none">
-            <path class="svg-path-top" d="M 0 0 L 204 0 L 204 7 L 0 30 Z" fill="#3b50c9" stroke="none" stroke-width="1.5"/>
+            <path class="svg-path-top" d="M 0 0 L 204 0 L 204 7 L 0 30 Z" fill="#3b50c9" stroke="none"
+              stroke-width="1.5" />
           </svg>
 
           <!-- Faixa Diagonal Base Espelhada (Padrão: Esq 30px, Dir 7px, sem contorno por padrão) -->
           <svg class="diagonal-shape-bottom" viewBox="0 0 204 80" preserveAspectRatio="none">
-            <path class="svg-path-bottom" d="M 0 80 L 204 80 L 204 73 L 0 50 Z" fill="#3b50c9" stroke="none" stroke-width="1.5"/>
+            <path class="svg-path-bottom" d="M 0 80 L 204 80 L 204 73 L 0 50 Z" fill="#3b50c9" stroke="none"
+              stroke-width="1.5" />
           </svg>
 
           <div class="front-top-section">
             <div class="badge-logo-container front-logo-box">
-              <img class="badge-logo-target" crossorigin="anonymous" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png" alt="Brasão de Votorantim">
+              <img class="badge-logo-target" crossorigin="anonymous"
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png"
+                alt="Brasão de Votorantim">
             </div>
             <div class="logo-subtitle out-logo-subtitle">PREFEITURA MUNICIPAL DE VOTORANTIM</div>
           </div>
 
           <div class="front-photo-wrapper">
             <div class="front-photo-frame">
-              <img class="out-photo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuWBZtR2NKcgOPoz5rrC14x5ua3BsN0DTacdPZ0R32sLic_xsDvMXvBgJoIJuP5UFdoOBVx6MLFwfAnNUYdZ9gjtHtlg0c8eNW5I5TgAgUBvahR0XqiSgmmGPUoocZomaMvRDdw0vQ0J1PlhRN-f4fMUZ302PqVnvR1mMEjkYcuS7aizziiiDkFmFpiwWs/s577/Crach%C3%A1.jpg" alt="Foto">
+              <img class="out-photo"
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuWBZtR2NKcgOPoz5rrC14x5ua3BsN0DTacdPZ0R32sLic_xsDvMXvBgJoIJuP5UFdoOBVx6MLFwfAnNUYdZ9gjtHtlg0c8eNW5I5TgAgUBvahR0XqiSgmmGPUoocZomaMvRDdw0vQ0J1PlhRN-f4fMUZ302PqVnvR1mMEjkYcuS7aizziiiDkFmFpiwWs/s577/Crach%C3%A1.jpg"
+                alt="Foto">
             </div>
           </div>
 
           <div class="front-info">
             <div class="front-name custom-text out-front-name" style="--field-color: #000000;">ARTHUR</div>
-            <div class="front-role custom-text out-front-role" style="--field-color: #000000;">RECEPCIONISTA PLANTONISTA</div>
+            <div class="front-role custom-text out-front-role" style="--field-color: #000000;">RECEPCIONISTA PLANTONISTA
+            </div>
             <div class="front-subrole custom-text out-front-subrole" style="--field-color: #000000;">SESA</div>
           </div>
         </div>
@@ -1553,21 +1670,24 @@
       <div class="badge-container badge-container-back">
         <span class="badge-tag">Verso</span>
         <div class="badge-card" id="badge-back">
-          
+
           <div class="back-fields-wrapper">
             <div class="badge-field">
               <span class="field-label out-label-name">Nome</span>
-              <div class="field-value custom-text out-back-name" style="--field-color: #000000;">ARTHUR DE MIRANDA SOUZA</div>
+              <div class="field-value custom-text out-back-name" style="--field-color: #000000;">ARTHUR DE MIRANDA SOUZA
+              </div>
             </div>
 
             <div class="badge-field">
               <span class="field-label out-label-role">Função</span>
-              <div class="field-value custom-text out-back-role" style="--field-color: #000000;">RECEPCIONISTA PLANTONISTA</div>
+              <div class="field-value custom-text out-back-role" style="--field-color: #000000;">RECEPCIONISTA
+                PLANTONISTA</div>
             </div>
 
             <div class="badge-field">
               <span class="field-label out-label-dept">Lotação</span>
-              <div class="field-value custom-text out-back-dept" style="--field-color: #000000;">SECRETARIA DE SAÚDE</div>
+              <div class="field-value custom-text out-back-dept" style="--field-color: #000000;">SECRETARIA DE SAÚDE
+              </div>
             </div>
 
             <div class="badge-row-split">
@@ -1589,7 +1709,9 @@
 
           <div class="back-footer-section">
             <div class="badge-logo-container back-logo-box" style="height: 12mm;">
-              <img class="badge-logo-target" crossorigin="anonymous" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png" alt="Brasão de Votorantim">
+              <img class="badge-logo-target" crossorigin="anonymous"
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgboblJbA707Pl5wkBzmavECovZN7d6YjgV-6OycolDz6AukylYsN6oVc_FKc5gd-mFS90UTvSh4GroMxwozJufM1WSS7JdbUwEzlthGQRlgi38SWL9prrvjl7Ix5fTd2C0-iGHQ1Dx2sA7n4dOV6c3nuIkO5UyO8ydRwR3y_0HOC52D76TnatO8MG5jCle/s500/Bras%C3%A3o.png"
+                alt="Brasão de Votorantim">
             </div>
             <div class="back-logo-subtitle out-back-logo-subtitle">PREFEITURA MUNICIPAL DE VOTORANTIM</div>
           </div>
@@ -1612,7 +1734,8 @@
           <button class="zoom-btn" onclick="crachaApp.adjustZoom(-0.15)">-</button>
           <span id="popup-zoom-level">140%</span>
           <button class="zoom-btn" onclick="crachaApp.adjustZoom(0.15)">+</button>
-          <button class="zoom-btn" style="width: auto; padding: 0 10px; border-radius: 12px; font-size: 0.75rem;" onclick="crachaApp.resetZoom()">100%</button>
+          <button class="zoom-btn" style="width: auto; padding: 0 10px; border-radius: 12px; font-size: 0.75rem;"
+            onclick="crachaApp.resetZoom()">100%</button>
         </div>
         <div class="modal-scroll-wrapper">
           <div class="modal-badges-stage" id="modal-badges-stage">
@@ -1625,7 +1748,8 @@
 
   <!-- PARTE 2: PAINEL EM ABAS -->
   <div class="panel-card" id="cracha-panel-card">
-    <div class="panel-drag-handle" id="cracha-panel-handle" title="Arraste para cima/baixo ou clique para recolher/expandir">
+    <div class="panel-drag-handle" id="cracha-panel-handle"
+      title="Arraste para cima/baixo ou clique para recolher/expandir">
       <div class="panel-drag-bar"></div>
     </div>
 
@@ -1775,13 +1899,25 @@
 
     <!-- ABA 3: DESIGN & CORES -->
     <div class="tab-content" id="tab-design" style="padding-top: 0; padding-left: 0; padding-right: 0;">
-      
+
       <!-- SEGUNDA FILEIRA DE NAVEGAÇÃO -->
       <div class="nav-tabs-sub">
-        <button class="sub-tab-btn active" onclick="crachaApp.switchSubTab('sub-brasao', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg> Brasão</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-contornos', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Contorno</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-faixa', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3,20 21,20 3,4"/></svg> Diagonais</button>
-        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-medidas', this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 6H3v12h18V6zM7 6v4M11 6v3M15 6v4M19 6v3"/></svg> Medidas</button>
+        <button class="sub-tab-btn active" onclick="crachaApp.switchSubTab('sub-brasao', this)"><svg width="14"
+            height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+          </svg> Brasão</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-contornos', this)"><svg width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7V4h16v3M9 20h6M12 4v16" />
+          </svg> Contorno</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-faixa', this)"><svg width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3,20 21,20 3,4" />
+          </svg> Diagonais</button>
+        <button class="sub-tab-btn" onclick="crachaApp.switchSubTab('sub-medidas', this)"><svg width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 6H3v12h18V6zM7 6v4M11 6v3M15 6v4M19 6v3" />
+          </svg> Medidas</button>
       </div>
 
       <div style="padding: 14px 16px;">
@@ -1803,7 +1939,8 @@
             </div>
 
             <div class="control-group">
-              <label>Espaçamento Brasão/Texto (Frente) <span class="range-val" id="val-front-logo-gap">1.5px</span></label>
+              <label>Espaçamento Brasão/Texto (Frente) <span class="range-val"
+                  id="val-front-logo-gap">1.5px</span></label>
               <input type="range" id="range-front-logo-gap" min="-5" max="15" step="0.5" value="1.5">
             </div>
 
@@ -1837,7 +1974,8 @@
             </div>
 
             <div class="control-group" id="group-back-logo-gap">
-              <label>Espaçamento Brasão/Texto (Verso) <span class="range-val" id="val-back-logo-gap">1.5px</span></label>
+              <label>Espaçamento Brasão/Texto (Verso) <span class="range-val"
+                  id="val-back-logo-gap">1.5px</span></label>
               <input type="range" id="range-back-logo-gap" min="-5" max="15" step="0.5" value="1.5">
             </div>
 
@@ -1868,7 +2006,8 @@
 
             <div class="checkbox-group">
               <input type="radio" name="opt-stroke-mode" id="rad-stroke-blue">
-              <label for="rad-stroke-blue">Exibir contorno APENAS quando o texto estiver sobre a área azul/colorida</label>
+              <label for="rad-stroke-blue">Exibir contorno APENAS quando o texto estiver sobre a área
+                azul/colorida</label>
             </div>
 
             <div class="checkbox-group">
@@ -1955,20 +2094,46 @@
     <!-- ABA 4: EXPORTAR / IMPRIMIR -->
     <div class="tab-content" id="tab-export">
       <div class="form-grid">
-        <div class="checkbox-group">
+        <div class="checkbox-group" style="display: none;">
           <input type="checkbox" id="chk-duplex">
           <label for="chk-duplex">Modo Dupla Face (Frente na Pág. 1 e Verso na Pág. 2 centralizados)</label>
         </div>
 
         <div class="btn-grid" style="grid-column: 1 / -1;">
-          <button class="action-btn btn-print" onclick="crachaApp.printBadges()"><span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>Imprimir / PDF<small>Tamanho Real</small></button>
-          <button class="action-btn btn-svg" onclick="crachaApp.downloadSVG()"><span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3,20 21,20 3,4"/></svg></span>Baixar SVG<small>Vetor editável</small></button>
-          <button class="action-btn btn-png" id="btn-download-img"><span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Baixar PNG<small>Alta resolução</small></button>
-          <button class="action-btn btn-html" onclick="crachaApp.downloadHTML()"><span class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Abrir HTML<small>Nova aba</small></button>
+          <button class="action-btn btn-print" onclick="crachaApp.openPrintPreview()"><span class="b-icon"><svg
+                width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg></span>Imprimir / PDF<small>Tamanho Real</small></button>
+          <button class="action-btn btn-svg" onclick="crachaApp.downloadSVG()"><span class="b-icon"><svg width="22"
+                height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3,20 21,20 3,4" />
+              </svg></span>Baixar SVG<small>Vetor editável</small></button>
+          <button class="action-btn btn-png" id="btn-download-img"><span class="b-icon"><svg width="22" height="22"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg></span>Baixar PNG<small>Alta resolução</small></button>
+          <button class="action-btn btn-html" onclick="crachaApp.downloadHTML()"><span class="b-icon"><svg width="22"
+                height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg></span>Abrir HTML<small>Nova aba</small></button>
         </div>
 
-        <div style="grid-column: 1 / -1; text-align: center; margin-top: 12px; font-size: 0.78rem; color: var(--m3-on-surface-var);">
-          <a href="https://github.com/chyri1/cracha" target="_blank" rel="noopener noreferrer" style="color: var(--m3-on-surface-var); text-decoration: none; font-weight: 600;">Versão 1.1.0</a> — <a href="https://www.chyri.com.br/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; font-weight: 400;">Criado por <strong style="font-weight: 700;">Chyri</strong></a>
+        <div
+          style="grid-column: 1 / -1; text-align: center; margin-top: 12px; font-size: 0.78rem; color: var(--m3-on-surface-var);">
+          <a href="https://github.com/chyri1/cracha" target="_blank" rel="noopener noreferrer"
+            style="color: var(--m3-on-surface-var); text-decoration: none; font-weight: 600;">Versão 1.1.0</a> — <a
+            href="https://www.chyri.com.br/" target="_blank" rel="noopener noreferrer"
+            style="color: var(--accent-color); text-decoration: none; font-weight: 400;">Criado por <strong
+              style="font-weight: 700;">Chyri</strong></a>
         </div>
       </div>
     </div>
@@ -1978,33 +2143,58 @@
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav" id="cracha-bottom-nav" role="tablist">
       <div class="bottom-nav-pill"></div>
-      <button type="button" class="bottom-nav-btn active" data-tab-idx="1" onclick="crachaApp.switchMainTab('tab-frente', this, 1)">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span>
+      <button type="button" class="bottom-nav-btn active" data-tab-idx="1"
+        onclick="crachaApp.switchMainTab('tab-frente', this, 1)">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5" />
+          </svg></span>
         <span class="lbl">Frente</span>
       </button>
-      <button type="button" class="bottom-nav-btn" data-tab-idx="2" onclick="crachaApp.switchMainTab('tab-verso', this, 2)">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="2"
+        onclick="crachaApp.switchMainTab('tab-verso', this, 2)">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <line x1="8" y1="9" x2="16" y2="9" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg></span>
         <span class="lbl">Verso</span>
       </button>
-      <button type="button" class="bottom-nav-btn" data-tab-idx="3" onclick="crachaApp.switchMainTab('tab-design', this, 3)">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a5 5 0 0 0 5-5c0-5.5-4.5-10-10-10z"/></svg></span>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="3"
+        onclick="crachaApp.switchMainTab('tab-design', this, 3)">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <path d="M12 2a10 10 0 1 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h1a5 5 0 0 0 5-5c0-5.5-4.5-10-10-10z" />
+          </svg></span>
         <span class="lbl">Design</span>
       </button>
-      <button type="button" class="bottom-nav-btn" data-tab-idx="4" onclick="crachaApp.switchMainTab('tab-export', this, 4)">
-        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+      <button type="button" class="bottom-nav-btn" data-tab-idx="4"
+        onclick="crachaApp.switchMainTab('tab-export', this, 4)">
+        <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg></span>
         <span class="lbl">Exportar</span>
       </button>
     </nav>
   </div>
 
   <script>
-    (function() {
+    (function () {
       const root = document.getElementById('cracha-app');
       let currentZoom = 1.4;
 
       // NAVEGAÇÃO ENTRE ABAS
       window.crachaApp = {
-        switchMainTab: function(tabId, btn, idx) {
+        switchMainTab: function (tabId, btn, idx) {
           root.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
           const prevActive = root.querySelector('.panel-card > .tab-content.active');
           const prevHeight = prevActive ? prevActive.getBoundingClientRect().height : 0;
@@ -2040,7 +2230,7 @@
           requestAnimationFrame(() => crachaApp.fitBadgeScale(false));
         },
 
-        resetAll: function() {
+        resetAll: function () {
           let modal = document.getElementById('cracha-reset-modal');
           if (!modal) {
             modal = document.createElement('div');
@@ -2066,7 +2256,7 @@
               try {
                 localStorage.removeItem('cracha_state_v1');
                 localStorage.removeItem('cracha_fullscreen');
-              } catch (e) {}
+              } catch (e) { }
               root.querySelectorAll('input[id]:not([type="file"])').forEach((el) => {
                 if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
                 else el.value = el.defaultValue;
@@ -2077,7 +2267,7 @@
           modal.style.display = 'flex';
         },
 
-        toggleFullscreen: function() {
+        toggleFullscreen: function () {
           const isFs = root.classList.toggle('cracha-fullscreen');
           const btn = document.getElementById('btn-toggle-fullscreen');
           if (btn) {
@@ -2086,11 +2276,11 @@
               : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
           }
           document.body.style.overflow = isFs ? 'hidden' : '';
-          try { localStorage.setItem('cracha_fullscreen', isFs ? '1' : '0'); } catch (e) {}
+          try { localStorage.setItem('cracha_fullscreen', isFs ? '1' : '0'); } catch (e) { }
           requestAnimationFrame(() => crachaApp.fitBadgeScale(false));
         },
 
-        setViewSide: function(mode, btn, fromRestore) {
+        setViewSide: function (mode, btn, fromRestore) {
           const sw = root.querySelector('.cracha-side-switch');
           if (!fromRestore && sw && btn && btn.classList.contains('active') && !sw.classList.contains('side-open')) {
             sw.classList.add('side-open');
@@ -2111,7 +2301,7 @@
           }
         },
 
-        fitBadgeScale: function(instant) {
+        fitBadgeScale: function (instant) {
           const display = document.getElementById('badges-display');
           const panel = document.getElementById('cracha-panel-card');
           if (!display || !panel) return;
@@ -2131,7 +2321,7 @@
           display.style.transform = `scale(${scale.toFixed(3)})`;
         },
 
-        switchSubTab: function(subTabId, btn) {
+        switchSubTab: function (subTabId, btn) {
           root.querySelectorAll('.nav-tabs-sub .sub-tab-btn').forEach(b => b.classList.remove('active'));
           root.querySelectorAll('#tab-design .sub-tab-content').forEach(c => c.classList.remove('active'));
           btn.classList.add('active');
@@ -2141,7 +2331,7 @@
         },
 
         // ZOOM & POP-UP MODAL
-        openZoomModal: function() {
+        openZoomModal: function () {
           const mainStage = document.getElementById('badges-display');
           const modalStage = document.getElementById('modal-badges-stage');
           modalStage.innerHTML = mainStage.innerHTML;
@@ -2155,7 +2345,7 @@
         },
 
         zoomUiTimer: null,
-        resetZoomUiTimer: function() {
+        resetZoomUiTimer: function () {
           const bar = root.querySelector('.popup-zoom-controls');
           if (!bar) return;
           bar.classList.remove('zoom-ui-hidden');
@@ -2167,37 +2357,154 @@
           }, 6000);
         },
 
-        closeZoomModal: function() {
+        closeZoomModal: function () {
           clearTimeout(crachaApp.zoomUiTimer);
           document.getElementById('zoom-modal').classList.remove('active');
           document.body.style.overflow = '';
         },
 
-        handleModalOverlayClick: function(e) {
+        handleModalOverlayClick: function (e) {
           if (e.target.id === 'zoom-modal') {
             crachaApp.closeZoomModal();
           }
         },
 
-        adjustZoom: function(delta) {
+        adjustZoom: function (delta) {
           currentZoom = Math.min(Math.max(0.4, currentZoom + delta), 3.0);
           crachaApp.updateZoom();
         },
 
-        resetZoom: function() {
+        resetZoom: function () {
           currentZoom = 1.0;
           crachaApp.updateZoom();
         },
 
-        updateZoom: function() {
+        updateZoom: function () {
           root.style.setProperty('--zoom-scale', currentZoom);
           const lbl = `${Math.round(currentZoom * 100)}%`;
           const pLbl = document.getElementById('popup-zoom-level');
           if (pLbl) pLbl.textContent = lbl;
         },
 
+        // PRÉVIA REAL DE PDF (jsPDF + iframe) com opção Dupla Face e download direto
+        openPrintPreview: function () {
+          const chk = document.getElementById('chk-duplex');
+          const frontEl = document.getElementById('badge-front');
+          const backEl = document.getElementById('badge-back');
+          const isDuplex = chk ? chk.checked : false;
+          let currentPdf = null;
+          let currentBlobUrl = null;
+          let currentOrient = 'portrait';
+
+          const buildAndShow = (duplex, orient) => {
+            if (orient) currentOrient = orient;
+            const isLand = currentOrient === 'landscape';
+            const pageW = isLand ? 297 : 210;
+            const pageH = isLand ? 210 : 297;
+            if (chk) chk.checked = duplex;
+            crachaApp.openExportPreview(
+              'Prévia de Impressão / PDF',
+              `<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
+                 <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;">
+                   <label style="display:inline-flex;align-items:center;gap:8px;background:#fff;padding:7px 13px;border-radius:9999px;border:1px solid var(--m3-outline);font-size:0.76rem;font-weight:700;color:var(--m3-on-surface);cursor:pointer;">
+                     <input type="checkbox" id="ep-duplex-toggle" ${duplex ? 'checked' : ''} style="accent-color:var(--accent-color);width:15px;height:15px;">
+                     Dupla Face (2 págs.)
+                   </label>
+                   <div style="display:inline-flex;background:#fff;border:1px solid var(--m3-outline);border-radius:9999px;padding:2px;gap:2px;">
+                     <button type="button" id="ep-ori-port" style="border:none;border-radius:9999px;padding:5px 11px;font-size:0.74rem;font-weight:700;cursor:pointer;background:${!isLand ? 'var(--m3-primary-container)' : 'transparent'};color:${!isLand ? 'var(--m3-on-primary-container)' : 'var(--m3-on-surface-var)'};">Vertical</button>
+                     <button type="button" id="ep-ori-land" style="border:none;border-radius:9999px;padding:5px 11px;font-size:0.74rem;font-weight:700;cursor:pointer;background:${isLand ? 'var(--m3-primary-container)' : 'transparent'};color:${isLand ? 'var(--m3-on-primary-container)' : 'var(--m3-on-surface-var)'};">Horizontal</button>
+                   </div>
+                 </div>
+                 <div id="ep-pdf-slot" style="width:100%;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:14px;background:#fff;border:1px solid var(--m3-outline);overflow:hidden;">
+                   <div class="m3-spinner"></div>
+                   <span style="font-size:0.82rem;font-weight:600;color:var(--m3-on-surface-var);">Gerando PDF real (ISO 7810)...</span>
+                 </div>
+               </div>`,
+              []
+            );
+
+            const modal = document.getElementById('cracha-export-preview-modal');
+            const actWrap = modal ? modal.querySelector('#ep-actions') : null;
+            if (actWrap) {
+              actWrap.style.gridTemplateColumns = 'repeat(2, 1fr)';
+              actWrap.innerHTML = '';
+              const mkBtn = (label, sub, iconSvg, isPrimary, onClick) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.innerHTML = `${iconSvg}<span>${label}</span><small style="font-size:0.66rem;font-weight:500;color:var(--m3-on-surface-var);">${sub}</small>`;
+                b.style.cssText = isPrimary
+                  ? 'padding:14px 10px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;color:var(--accent-color);background:linear-gradient(160deg,color-mix(in srgb,var(--accent-color) 20%,#fff),color-mix(in srgb,var(--accent-color) 10%,#fff));border:1px solid color-mix(in srgb,var(--accent-color) 28%,#fff);box-shadow:0 8px 20px color-mix(in srgb,var(--accent-color) 14%,rgba(0,0,0,0.06)),inset 0 2px 2px #fff;'
+                  : 'padding:14px 10px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;color:var(--m3-on-surface);background:linear-gradient(160deg,rgba(255,255,255,0.92),rgba(255,255,255,0.58));border:1px solid rgba(255,255,255,0.95);box-shadow:0 8px 20px color-mix(in srgb,var(--accent-color) 12%,rgba(0,0,0,0.06)),inset 0 2px 2px #fff;';
+                b.addEventListener('click', onClick);
+                return b;
+              };
+              actWrap.appendChild(mkBtn(
+                'Imprimir',
+                'Abrir impressão',
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+                false,
+                () => crachaApp.printBadges(currentOrient)
+              ));
+              actWrap.appendChild(mkBtn(
+                'Salvar PDF',
+                'Download direto',
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>',
+                true,
+                () => { if (currentPdf) currentPdf.save('cracha-iso7810.pdf'); }
+              ));
+            }
+
+            const toggle = document.getElementById('ep-duplex-toggle');
+            if (toggle) toggle.addEventListener('change', () => buildAndShow(toggle.checked, currentOrient));
+            const btnPort = document.getElementById('ep-ori-port');
+            const btnLand = document.getElementById('ep-ori-land');
+            if (btnPort) btnPort.addEventListener('click', () => buildAndShow(duplex, 'portrait'));
+            if (btnLand) btnLand.addEventListener('click', () => buildAndShow(duplex, 'landscape'));
+
+            const renderFn = window.crachaRenderPng;
+            if (!window.jspdf || !window.jspdf.jsPDF || !renderFn) {
+              const slot = document.getElementById('ep-pdf-slot');
+              if (slot) slot.innerHTML = '<span style="font-size:0.82rem;color:#b91c1c;padding:16px;text-align:center;">Não foi possível carregar o gerador de PDF (jsPDF).</span>';
+              return;
+            }
+
+            Promise.all([renderFn(frontEl), renderFn(backEl)]).then(([fCanvas, bCanvas]) => {
+              const { jsPDF } = window.jspdf;
+              const pdf = new jsPDF({ orientation: currentOrient, unit: 'mm', format: 'a4' });
+              const w = 53.98, h = 85.60;
+              const fImg = fCanvas.toDataURL('image/png');
+              const bImg = bCanvas.toDataURL('image/png');
+
+              if (!duplex) {
+                const gap = 15;
+                const startX = (pageW - (w * 2 + gap)) / 2;
+                const startY = (pageH - h) / 2;
+                pdf.addImage(fImg, 'PNG', startX, startY, w, h);
+                pdf.addImage(bImg, 'PNG', startX + w + gap, startY, w, h);
+              } else {
+                const cx = (pageW - w) / 2;
+                const cy = (pageH - h) / 2;
+                pdf.addImage(fImg, 'PNG', cx, cy, w, h);
+                pdf.addPage();
+                pdf.addImage(bImg, 'PNG', cx, cy, w, h);
+              }
+
+              if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+              currentPdf = pdf;
+              currentBlobUrl = pdf.output('bloburl');
+              const slot = document.getElementById('ep-pdf-slot');
+              if (slot) {
+                slot.innerHTML = `<iframe src="${currentBlobUrl}" title="Prévia PDF" style="width:100%;height:100%;border:none;"></iframe>`;
+              }
+            });
+          };
+
+          buildAndShow(isDuplex);
+        },
+
         // IMPRESSÃO ISOLADA
-        printBadges: function() {
+        printBadges: function (orientation) {
+          const ori = orientation === 'landscape' ? 'landscape' : 'portrait';
           const isDuplex = document.getElementById('chk-duplex').checked;
           const frontHtml = document.getElementById('badge-front').outerHTML;
           const backHtml = document.getElementById('badge-back').outerHTML;
@@ -2222,7 +2529,7 @@
               <title>Impressão de Crachá ISO 7810</title>
               <style>
                 * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-                @page { size: A4 portrait; margin: 0; }
+                @page { size: A4 ${ori}; margin: 0; }
                 body { margin: 0; padding: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
                 
                 .badge-card {
@@ -2332,7 +2639,7 @@
         },
 
         // EXPORTAÇÃO SVG
-        downloadSVG: function() {
+        downloadSVG: function () {
           const styles = getComputedStyle(root);
           const makeSvg = (el) => {
             return `<?xml version="1.0" standalone="no"?>
@@ -2374,8 +2681,8 @@
 
           const frontStr = makeSvg(document.getElementById('badge-front'));
           const backStr = makeSvg(document.getElementById('badge-back'));
-          const fUrl = URL.createObjectURL(new Blob([frontStr], {type: 'image/svg+xml'}));
-          const bUrl = URL.createObjectURL(new Blob([backStr], {type: 'image/svg+xml'}));
+          const fUrl = URL.createObjectURL(new Blob([frontStr], { type: 'image/svg+xml' }));
+          const bUrl = URL.createObjectURL(new Blob([backStr], { type: 'image/svg+xml' }));
 
           const triggerDl = (url, name) => {
             const a = document.createElement('a');
@@ -2398,7 +2705,7 @@
           );
         },
 
-        openExportPreview: function(title, bodyHtml, actions) {
+        openExportPreview: function (title, bodyHtml, actions) {
           let modal = document.getElementById('cracha-export-preview-modal');
           if (!modal) {
             modal = document.createElement('div');
@@ -2418,19 +2725,17 @@
             </div>`;
           modal.querySelector('#ep-close').addEventListener('click', () => { modal.style.display = 'none'; });
           const actWrap = modal.querySelector('#ep-actions');
-          const closeBtn = document.createElement('button');
-          closeBtn.type = 'button';
-          closeBtn.textContent = 'Fechar';
-          closeBtn.style.cssText = 'padding:10px 18px;border-radius:9999px;border:1.5px solid var(--m3-outline);background:transparent;color:var(--m3-on-surface);font-weight:700;font-size:0.8rem;cursor:pointer;';
-          closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-          actWrap.appendChild(closeBtn);
+          actWrap.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:10px;';
+          const dlIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>';
           actions.forEach((act) => {
             const b = document.createElement('button');
             b.type = 'button';
-            b.textContent = act.label;
+            const sub = act.label.includes('Frente') ? 'Só a frente' : (act.label.includes('Verso') ? 'Só o verso' : 'Lado a lado');
+            const shortLbl = act.label.replace('Baixar ', '');
+            b.innerHTML = `${dlIcon}<span>${shortLbl}</span><small style="font-size:0.66rem;font-weight:500;color:var(--m3-on-surface-var);">${sub}</small>`;
             b.style.cssText = act.primary
-              ? 'padding:10px 20px;border-radius:9999px;border:none;background:var(--accent-color);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;box-shadow:0 4px 12px color-mix(in srgb,var(--accent-color) 30%,transparent);'
-              : 'padding:10px 18px;border-radius:9999px;border:none;background:var(--m3-primary-container);color:var(--m3-on-primary-container);font-weight:700;font-size:0.8rem;cursor:pointer;';
+              ? 'padding:14px 10px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;color:var(--accent-color);background:linear-gradient(160deg,color-mix(in srgb,var(--accent-color) 20%,#fff),color-mix(in srgb,var(--accent-color) 10%,#fff));border:1px solid color-mix(in srgb,var(--accent-color) 28%,#fff);box-shadow:0 8px 20px color-mix(in srgb,var(--accent-color) 14%,rgba(0,0,0,0.06)),inset 0 2px 2px #fff;'
+              : 'padding:14px 10px;border-radius:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;color:var(--m3-on-surface);background:linear-gradient(160deg,rgba(255,255,255,0.92),rgba(255,255,255,0.58));border:1px solid rgba(255,255,255,0.95);box-shadow:0 8px 20px color-mix(in srgb,var(--accent-color) 12%,rgba(0,0,0,0.06)),inset 0 2px 2px #fff;';
             b.addEventListener('click', act.onClick);
             actWrap.appendChild(b);
           });
@@ -2438,7 +2743,7 @@
         },
 
         // EXPORTAÇÃO HTML ÚNICO (Frente e Verso — fiel ao preview com zoom próprio)
-        downloadHTML: function() {
+        downloadHTML: function () {
           const styles = getComputedStyle(root);
           const frontEl = document.getElementById('badge-front');
           const backEl = document.getElementById('badge-back');
@@ -2877,22 +3182,22 @@
       });
 
       // Uploads de imagem
-      document.getElementById('in-logo').addEventListener('change', function(e) {
+      document.getElementById('in-logo').addEventListener('change', function (e) {
         const file = e.target.files[0];
         if (file) {
           const reader = new FileReader();
-          reader.onload = function(evt) {
+          reader.onload = function (evt) {
             root.querySelectorAll('.badge-logo-target').forEach(img => img.src = evt.target.result);
           };
           reader.readAsDataURL(file);
         }
       });
 
-      document.getElementById('in-photo').addEventListener('change', function(e) {
+      document.getElementById('in-photo').addEventListener('change', function (e) {
         const file = e.target.files[0];
         if (file) {
           const reader = new FileReader();
-          reader.onload = function(evt) {
+          reader.onload = function (evt) {
             root.querySelectorAll('.out-photo').forEach(img => img.src = evt.target.result);
           };
           reader.readAsDataURL(file);
@@ -3082,15 +3387,54 @@
           }
         };
 
+        let originalColor = '';
+
         const openFor = (input) => {
           activeInput = input;
+          originalColor = (input.value || '').toLowerCase();
           const [h, s, l] = hexToHsl(input.value);
           hEl.value = h; sEl.value = s; lEl.value = l;
           syncFromSliders();
           modal.classList.add('active');
         };
 
-        const close = () => { modal.classList.remove('active'); activeInput = null; };
+        const close = () => { modal.classList.remove('active'); activeInput = null; originalColor = ''; };
+
+        const requestClose = () => {
+          if (!activeInput) { close(); return; }
+          const cur = (activeInput.value || '').toLowerCase();
+          if (cur === originalColor) { close(); return; }
+          let confirmBox = document.getElementById('cracha-cp-confirm');
+          if (!confirmBox) {
+            confirmBox = document.createElement('div');
+            confirmBox.id = 'cracha-cp-confirm';
+            confirmBox.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100003;padding:16px;';
+            confirmBox.innerHTML = `
+              <div onclick="event.stopPropagation()" style="width:100%;max-width:320px;background:rgba(255,255,255,0.97);border-radius:26px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.24);display:flex;flex-direction:column;gap:12px;text-align:center;font-family:inherit;">
+                <div style="font-size:1rem;font-weight:700;color:var(--m3-on-surface);">Salvar alteração de cor?</div>
+                <div style="font-size:0.82rem;line-height:1.4;color:var(--m3-on-surface-var);">Você alterou a cor selecionada. Deseja aplicar ou descartar a mudança?</div>
+                <div style="display:flex;gap:10px;margin-top:4px;">
+                  <button type="button" id="cpc-discard" style="flex:1;padding:10px 14px;border-radius:9999px;border:1.5px solid var(--m3-outline);background:transparent;color:var(--m3-on-surface);font-weight:700;font-size:0.8rem;cursor:pointer;">Descartar</button>
+                  <button type="button" id="cpc-apply" style="flex:1;padding:10px 14px;border-radius:9999px;border:none;background:var(--accent-color);color:#fff;font-weight:700;font-size:0.8rem;cursor:pointer;box-shadow:0 4px 12px color-mix(in srgb,var(--accent-color) 30%,transparent);">Aplicar cor</button>
+                </div>
+              </div>`;
+            root.appendChild(confirmBox);
+            confirmBox.addEventListener('click', () => { confirmBox.style.display = 'none'; });
+            confirmBox.querySelector('#cpc-discard').addEventListener('click', () => {
+              if (activeInput && originalColor) {
+                activeInput.value = originalColor;
+                activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+              confirmBox.style.display = 'none';
+              close();
+            });
+            confirmBox.querySelector('#cpc-apply').addEventListener('click', () => {
+              confirmBox.style.display = 'none';
+              close();
+            });
+          }
+          confirmBox.style.display = 'flex';
+        };
 
         hEl.addEventListener('input', () => {
           if (+lEl.value === 0 || +lEl.value === 100) lEl.value = 50;
@@ -3114,7 +3458,7 @@
           }
         });
 
-        modal.querySelector('#cp-close').addEventListener('click', close);
+        modal.querySelector('#cp-close').addEventListener('click', requestClose);
         modal.querySelector('#cp-apply').addEventListener('click', close);
         modal.querySelector('#cp-sys').addEventListener('click', () => {
           const target = activeInput;
@@ -3125,7 +3469,13 @@
             setTimeout(() => delete target.dataset.allowNative, 200);
           }
         });
-        modal.addEventListener('click', close);
+        modal.addEventListener('click', requestClose);
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('active')) {
+            e.preventDefault();
+            requestClose();
+          }
+        });
 
         root.querySelectorAll('input[type="color"]').forEach((inp) => {
           inp.addEventListener('click', (e) => {
@@ -3247,7 +3597,7 @@
               viewSide: display ? (display.classList.contains('view-front-only') ? 'front' : (display.classList.contains('view-back-only') ? 'back' : 'both')) : 'both'
             };
             localStorage.setItem(KEY, JSON.stringify(state));
-          } catch (e) {}
+          } catch (e) { }
         };
 
         const restoreState = () => {
@@ -3303,7 +3653,7 @@
               }
             }
             requestAnimationFrame(() => crachaApp.fitBadgeScale(true));
-          } catch (e) {}
+          } catch (e) { }
         };
 
         restoreState();
@@ -3385,11 +3735,21 @@
         link.click();
       };
 
-      // Download PNG com prévia (Frente e Verso) e botões separados
+      window.crachaRenderPng = renderPngCanvas;
+
+      // Download PNG com modal imediato + carregamento Material 3
       document.getElementById('btn-download-img').addEventListener('click', () => {
         const display = document.getElementById('badges-display');
         const frontEl = document.getElementById('badge-front');
         const backEl = document.getElementById('badge-back');
+        crachaApp.openExportPreview(
+          'Prévia PNG (Alta Resolução)',
+          `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 16px;">
+             <div class="m3-spinner"></div>
+             <span style="font-size:0.84rem;font-weight:600;color:var(--m3-on-surface-var);">Gerando prévia PNG em alta resolução...</span>
+           </div>`,
+          []
+        );
         renderPngCanvas(display).then(bothCanvas => {
           const dataUrl = bothCanvas.toDataURL('image/png');
           crachaApp.openExportPreview(
