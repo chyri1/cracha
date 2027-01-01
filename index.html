@@ -2408,7 +2408,11 @@
         togglePanMode: function (btn) {
           crachaApp.panMode = !crachaApp.panMode;
           const scroller = root.querySelector('#zoom-modal .modal-body');
-          if (scroller) scroller.style.cursor = crachaApp.panMode ? 'grab' : 'auto';
+          if (crachaApp.panMode && window.getSelection) window.getSelection().removeAllRanges();
+          if (scroller) {
+            scroller.style.cursor = crachaApp.panMode ? 'grab' : 'auto';
+            scroller.style.userSelect = crachaApp.panMode ? 'none' : '';
+          }
           if (btn) {
             btn.innerHTML = crachaApp.panMode
               ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
@@ -2868,7 +2872,9 @@
     let z = 1, panX = 0, panY = 0, panEnabled = true;
     function togglePan() {
       panEnabled = !panEnabled;
+      if (panEnabled && window.getSelection) window.getSelection().removeAllRanges();
       document.body.style.cursor = panEnabled ? 'grab' : 'auto';
+      document.body.style.userSelect = panEnabled ? 'none' : '';
       const b = document.getElementById('btn-pan');
       if (b) b.innerHTML = panEnabled
         ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
