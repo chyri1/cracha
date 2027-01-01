@@ -3294,30 +3294,45 @@
           crachaApp.adjustZoom(e.deltaY < 0 ? 0.12 : -0.12);
           crachaApp.resetZoomUiTimer();
         }, { passive: false });
-        let modalPinchDist = null;
-        zoomModalEl.addEventListener('touchmove', (e) => {
+        let pinchStart = null;
+        zoomModalEl.addEventListener('touchstart', (e) => {
           if (!zoomModalEl.classList.contains('active') || e.touches.length !== 2) return;
+          const scroller = zoomModalEl.querySelector('.modal-body');
+          if (!scroller) return;
+          const rect = scroller.getBoundingClientRect();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+          const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+          pinchStart = {
+            dist: Math.hypot(dx, dy) || 1,
+            zoom: currentZoom,
+            fx: scroller.scrollLeft + mx,
+            fy: scroller.scrollTop + my,
+            mx,
+            my
+          };
+        }, { passive: true });
+        zoomModalEl.addEventListener('touchmove', (e) => {
+          if (!zoomModalEl.classList.contains('active') || e.touches.length !== 2 || !pinchStart) return;
           e.preventDefault();
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
-          const d = Math.hypot(dx, dy);
-          if (modalPinchDist !== null) {
-            const oldZoom = currentZoom;
-            crachaApp.adjustZoom((d - modalPinchDist) / 200);
-            const ratio = currentZoom / oldZoom;
-            const scroller = zoomModalEl.querySelector('.modal-body');
-            if (scroller && ratio !== 1) {
-              const rect = scroller.getBoundingClientRect();
-              const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left + scroller.scrollLeft;
-              const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top + scroller.scrollTop;
-              scroller.scrollLeft = midX * ratio - (midX - scroller.scrollLeft);
-              scroller.scrollTop = midY * ratio - (midY - scroller.scrollTop);
-            }
-            crachaApp.resetZoomUiTimer();
+          const dist = Math.hypot(dx, dy);
+          const nextZoom = Math.min(Math.max(0.4, pinchStart.zoom * (dist / pinchStart.dist)), 3.0);
+          const ratio = nextZoom / pinchStart.zoom;
+          currentZoom = nextZoom;
+          crachaApp.updateZoom();
+          const scroller = zoomModalEl.querySelector('.modal-body');
+          if (scroller) {
+            scroller.scrollLeft = Math.max(0, pinchStart.fx * ratio - pinchStart.mx);
+            scroller.scrollTop = Math.max(0, pinchStart.fy * ratio - pinchStart.my);
           }
-          modalPinchDist = d;
+          crachaApp.resetZoomUiTimer();
         }, { passive: false });
-        zoomModalEl.addEventListener('touchend', () => { modalPinchDist = null; });
+        zoomModalEl.addEventListener('touchend', (e) => {
+          if (e.touches.length < 2) pinchStart = null;
+        });
       }
 
       // Fecha o seletor de lado (Ambos/Frente/Verso) ao clicar fora
