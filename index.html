@@ -2847,7 +2847,14 @@
     ${backHtml}
   </div>
   <script>
-    let z = 1;
+    let z = 1, panX = 0, panY = 0;
+    const stage = document.getElementById('stage');
+    const zlbl = document.getElementById('zlbl');
+    function applyT(instant) {
+      stage.style.transition = instant ? 'none' : 'transform 0.15s ease';
+      stage.style.transform = 'translate(' + panX.toFixed(1) + 'px,' + panY.toFixed(1) + 'px) scale(' + z.toFixed(3) + ')';
+      zlbl.textContent = Math.round(z * 100) + '%';
+    }
     function saveHtml() {
       const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
@@ -2855,59 +2862,87 @@
       a.download = 'cracha-frente-verso.html';
       a.click();
     }
-    function setZ(v) {
+    function setZ(v, resetPan, instant) {
       z = Math.max(0.4, Math.min(3, v));
-      document.getElementById('stage').style.transform = 'scale(' + z.toFixed(2) + ')';
-      document.getElementById('zlbl').textContent = Math.round(z * 100) + '%';
+      if (resetPan) { panX = 0; panY = 0; }
+      applyT(instant);
     }
     window.addEventListener('wheel', function(e) {
       e.preventDefault();
       const oldZ = z;
-      setZ(z + (e.deltaY < 0 ? 0.12 : -0.12));
-      if (oldZ !== z) {
-        const ratio = z / oldZ;
-        window.scrollTo(Math.max(0, (window.scrollX + e.clientX) * ratio - e.clientX), Math.max(0, (window.scrollY + e.clientY) * ratio - e.clientY));
-      }
+      const nextZ = Math.max(0.4, Math.min(3, z + (e.deltaY < 0 ? 0.12 : -0.12)));
+      const ratio = nextZ / oldZ;
+      const rect = stage.getBoundingClientRect();
+      const mx = e.clientX - (rect.left + rect.width / 2);
+      const my = e.clientY - (rect.top + rect.height / 2);
+      panX -= mx * (ratio - 1);
+      panY -= my * (ratio - 1);
+      z = nextZ;
+      applyT(true);
     }, { passive: false });
-    // Arrastar com o mouse ou 1 dedo no touch para mover pela tela
-    let pan = null;
-    document.body.style.cursor = 'grab';
-    window.addEventListener('mousedown', function(e) {
-      if (e.button !== 0 || e.target.closest('button')) return;
-      pan = { x: e.clientX, y: e.clientY, sx: window.scrollX, sy: window.scrollY };
-      document.body.style.cursor = 'grabbing';
-      e.preventDefault();
-    });
-    window.addEventListener('mousemove', function(e) {
-      if (!pan) return;
-      window.scrollTo(pan.sx - (e.clientX - pan.x), pan.sy - (e.clientY - pan.y));
-    });
-    window.addEventListener('mouseup', function() { pan = null; document.body.style.cursor = 'grab'; });
     window.addEventListener('keydown', function(e) {
       if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setZ(z + 0.12); }
       else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setZ(z - 0.12); }
     });
-    let pinchStart = null;
+    let pan = null;
+    document.body.style.cursor = 'grab';
+    document.body.style.overflow = 'hidden';
+    document.body.style.touchAction = 'none';
+    document.body.style.alignItems = 'center';
+    document.body.style.justifyContent = 'center';
+    stage.style.transformOrigin = 'center center';
+    window.addEventListener('mousedown', function(e) {
+      if (e.button !== 0 || e.target.closest('.zoom-bar')) return;
+      pan = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+      document.body.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!pan) return;
+      panX = pan.px + (e.clientX - pan.x);
+      panY = pan.py + (e.clientY - pan.y);
+      applyT(true);
+    });
+    window.addEventListener('mouseup', function() { pan = null; document.body.style.cursor = 'grab'; });
+    let touchPan = null, pinchStart = null;
     window.addEventListener('touchstart', function(e) {
-      if (e.touches.length !== 2) return;
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-      const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-      pinchStart = { dist: Math.hypot(dx, dy) || 1, zoom: z, fx: window.scrollX + mx, fy: window.scrollY + my, mx: mx, my: my };
+      if (e.target.closest('.zoom-bar')) return;
+      if (e.touches.length === 1) {
+        touchPan = { x: e.touches[0].clientX, y: e.touches[0].clientY, px: panX, py: panY };
+      } else if (e.touches.length === 2) {
+        touchPan = null;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        pinchStart = { dist: Math.hypot(dx, dy) || 1, z: z, px: panX, py: panY, mx: mx, my: my };
+      }
     }, { passive: true });
     window.addEventListener('touchmove', function(e) {
-      if (e.touches.length !== 2 || !pinchStart) return;
-      e.preventDefault();
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const d = Math.hypot(dx, dy);
-      const nextZ = Math.max(0.4, Math.min(3, pinchStart.zoom * (d / pinchStart.dist)));
-      const ratio = nextZ / pinchStart.zoom;
-      setZ(nextZ);
-      window.scrollTo(Math.max(0, pinchStart.fx * ratio - pinchStart.mx), Math.max(0, pinchStart.fy * ratio - pinchStart.my));
+      if (e.target.closest('.zoom-bar')) return;
+      if (e.touches.length === 1 && touchPan) {
+        e.preventDefault();
+        panX = touchPan.px + (e.touches[0].clientX - touchPan.x);
+        panY = touchPan.py + (e.touches[0].clientY - touchPan.y);
+        applyT(true);
+      } else if (e.touches.length === 2 && pinchStart) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const d = Math.hypot(dx, dy);
+        const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const nextZ = Math.max(0.4, Math.min(3, pinchStart.z * (d / pinchStart.dist)));
+        const ratio = nextZ / pinchStart.z;
+        z = nextZ;
+        panX = pinchStart.px * ratio + (mx - pinchStart.mx);
+        panY = pinchStart.py * ratio + (my - pinchStart.my);
+        applyT(true);
+      }
     }, { passive: false });
-    window.addEventListener('touchend', function(e) { if (e.touches.length < 2) pinchStart = null; });
+    window.addEventListener('touchend', function(e) {
+      if (e.touches.length < 2) pinchStart = null;
+      if (e.touches.length === 0) touchPan = null;
+    });
   <\/script>
 </body>
 </html>`;
