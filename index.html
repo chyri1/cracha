@@ -1434,13 +1434,15 @@
       #cracha-app .modal-scroll-wrapper {
         display: flex;
         align-items: flex-start;
-        justify-content: safe center;
+        justify-content: flex-start;
         padding: 88px 16px 48px;
         min-height: 0;
+        overflow: auto;
       }
 
       #cracha-app .modal-badges-stage {
-        transform-origin: top center !important;
+        transform-origin: top left !important;
+        margin: 0 auto;
       }
 
       #cracha-app #cracha-export-preview-modal {
@@ -1473,6 +1475,7 @@
     }
 
     #cracha-app .cracha-topbar-actions {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1496,9 +1499,14 @@
     }
 
     #cracha-app .cracha-side-switch.side-open {
+      position: absolute;
+      right: 126px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
       padding: 2px;
-      background: var(--m3-surface-low);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      background: var(--m3-surface);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
 
     #cracha-app .cracha-side-btn {
@@ -2736,7 +2744,7 @@
                 <span style="font-size:1rem;font-weight:700;color:var(--m3-on-surface);">${title}</span>
                 <button type="button" id="ep-close" style="width:34px;height:34px;border-radius:50%;border:none;background:var(--m3-surface-mid);color:var(--m3-on-surface-var);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
               </div>
-              <div style="flex:1;min-height:0;overflow:auto;background:var(--m3-surface-low);border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:center;">${bodyHtml}</div>
+              <div style="flex:1;min-height:0;overflow:auto;background:var(--m3-surface-low);border-radius:18px;padding:12px;display:flex;align-items:flex-start;justify-content:center;">${bodyHtml}</div>
               <div id="ep-actions" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;flex-shrink:0;"></div>
             </div>`;
           modal.querySelector('#ep-close').addEventListener('click', () => { modal.style.display = 'none'; });
@@ -3263,6 +3271,20 @@
           crachaApp.adjustZoom(e.deltaY < 0 ? 0.12 : -0.12);
           crachaApp.resetZoomUiTimer();
         }, { passive: false });
+        let modalPinchDist = null;
+        zoomModalEl.addEventListener('touchmove', (e) => {
+          if (!zoomModalEl.classList.contains('active') || e.touches.length !== 2) return;
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const d = Math.hypot(dx, dy);
+          if (modalPinchDist !== null) {
+            crachaApp.adjustZoom((d - modalPinchDist) / 200);
+            crachaApp.resetZoomUiTimer();
+          }
+          modalPinchDist = d;
+        }, { passive: false });
+        zoomModalEl.addEventListener('touchend', () => { modalPinchDist = null; });
       }
 
       // Fecha o seletor de lado (Ambos/Frente/Verso) ao clicar fora
