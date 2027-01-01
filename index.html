@@ -1464,10 +1464,11 @@
     #cracha-app .topbar-title-prefix {
       display: inline-block;
       max-width: 110px;
+      padding-right: 4px;
       opacity: 1;
       overflow: hidden;
       vertical-align: bottom;
-      transition: max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.24s ease, opacity 0.2s ease;
     }
 
     @media (max-width: 520px) {
@@ -1477,6 +1478,7 @@
       }
       #cracha-app .cracha-topbar.side-menu-open .topbar-title-prefix {
         max-width: 0;
+        padding-right: 0;
         opacity: 0;
       }
     }
