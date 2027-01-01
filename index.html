@@ -2723,9 +2723,9 @@
 
           crachaApp.openExportPreview(
             'Prévia SVG (Vetorial)',
-            `<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;width:100%;margin:0 auto;">
-               <iframe src="${fUrl}" title="Frente SVG" style="width:208px;height:328px;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;margin:0 auto;"></iframe>
-               <iframe src="${bUrl}" title="Verso SVG" style="width:208px;height:328px;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;margin:0 auto;"></iframe>
+            `<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;width:100%;text-align:center;">
+               <iframe src="${fUrl}" title="Frente SVG" style="width:204px;height:323px;flex-shrink:0;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;display:block;"></iframe>
+               <iframe src="${bUrl}" title="Verso SVG" style="width:204px;height:323px;flex-shrink:0;border:none;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.12);background:#fff;display:block;"></iframe>
              </div>`,
             [
               { label: 'Baixar Frente', onClick: () => triggerDl(fUrl, 'cracha-frente.svg'), primary: false },
