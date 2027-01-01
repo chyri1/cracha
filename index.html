@@ -2854,8 +2854,27 @@
     }
     window.addEventListener('wheel', function(e) {
       e.preventDefault();
+      const oldZ = z;
       setZ(z + (e.deltaY < 0 ? 0.12 : -0.12));
+      if (oldZ !== z) {
+        const ratio = z / oldZ;
+        window.scrollTo(Math.max(0, (window.scrollX + e.clientX) * ratio - e.clientX), Math.max(0, (window.scrollY + e.clientY) * ratio - e.clientY));
+      }
     }, { passive: false });
+    // Arrastar com o mouse ou 1 dedo no touch para mover pela tela
+    let pan = null;
+    document.body.style.cursor = 'grab';
+    window.addEventListener('mousedown', function(e) {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      pan = { x: e.clientX, y: e.clientY, sx: window.scrollX, sy: window.scrollY };
+      document.body.style.cursor = 'grabbing';
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!pan) return;
+      window.scrollTo(pan.sx - (e.clientX - pan.x), pan.sy - (e.clientY - pan.y));
+    });
+    window.addEventListener('mouseup', function() { pan = null; document.body.style.cursor = 'grab'; });
     window.addEventListener('keydown', function(e) {
       if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); setZ(z + 0.12); }
       else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); setZ(z - 0.12); }
@@ -3300,9 +3319,45 @@
         zoomModalEl.addEventListener('wheel', (e) => {
           if (!zoomModalEl.classList.contains('active')) return;
           e.preventDefault();
+          const scroller = zoomModalEl.querySelector('.modal-body');
+          const oldZoom = currentZoom;
           crachaApp.adjustZoom(e.deltaY < 0 ? 0.12 : -0.12);
+          if (scroller && oldZoom !== currentZoom) {
+            const rect = scroller.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            const ratio = currentZoom / oldZoom;
+            scroller.scrollLeft = Math.max(0, (scroller.scrollLeft + mx) * ratio - mx);
+            scroller.scrollTop = Math.max(0, (scroller.scrollTop + my) * ratio - my);
+          }
           crachaApp.resetZoomUiTimer();
         }, { passive: false });
+
+        // Arrastar com o mouse (botão esquerdo) para mover o crachá no modal de zoom
+        (function setupModalPan() {
+          const scroller = zoomModalEl.querySelector('.modal-body');
+          if (!scroller) return;
+          let panning = false, sx = 0, sy = 0, sl = 0, st = 0;
+          scroller.style.cursor = 'grab';
+          scroller.addEventListener('mousedown', (e) => {
+            if (e.button !== 0 || e.target.closest('button')) return;
+            panning = true;
+            sx = e.clientX; sy = e.clientY;
+            sl = scroller.scrollLeft; st = scroller.scrollTop;
+            scroller.style.cursor = 'grabbing';
+            e.preventDefault();
+          });
+          window.addEventListener('mousemove', (e) => {
+            if (!panning) return;
+            scroller.scrollLeft = sl - (e.clientX - sx);
+            scroller.scrollTop = st - (e.clientY - sy);
+          });
+          window.addEventListener('mouseup', () => {
+            if (!panning) return;
+            panning = false;
+            scroller.style.cursor = 'grab';
+          });
+        })();
         let pinchStart = null;
         zoomModalEl.addEventListener('touchstart', (e) => {
           if (!zoomModalEl.classList.contains('active') || e.touches.length !== 2) return;
