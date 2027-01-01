@@ -63,3 +63,7 @@ Grande atualização visual e funcional em relação à **`v1.0.0` (25/08/2026)*
 - **Arredondamento HSL:** corrigido falso alerta de alteração de cor ao abrir `#555555`.
 - **Reset no Blogger:** trava contra re-salvamento no `localStorage` antes do `location.reload()` e restauração explícita de `defaultValue`.
 - **Piscar na carga inicial:** primeira chamada de escala executada sem transição.
+- **Canvas livre (`translate + scale`) e modo `Mão / Seta`:** adicionado no modal de zoom e no HTML exportado, com botão de **baixar HTML offline** na barra de zoom, barra **sticky** no PC em `300%`, zoom abrindo em **`100%`** por padrão e correção do escape `\\n` em `saveHtml()`.
+- **Pinça ancorada e foco no cursor:** ponto focal da pinça fixado no `touchstart` e zoom da rodinha do mouse focado no ponteiro.
+- **Prévia A4 e botões fixos:** prévia do PDF em proporção real **A4** (`210/297` e `297/210`), botões de exportação fixos na base do modal em PNG/SVG/PDF, e **impressão A4** com medidas exatas em `mm` para evitar página em branco na horizontal.
+- **Título dinâmico na barra superior:** encurtamento animado para `Crachá` no celular enquanto o seletor de lado flutuante está aberto, com espaçamento restaurado.
