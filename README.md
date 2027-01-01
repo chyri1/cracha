@@ -41,11 +41,5 @@ Gerador de crachás no padrão **ISO 7810 ID-1** (`53,98mm × 85,60mm`), desenvo
 
 ---
 
-## 📦 Histórico de Versões
-- **`v1.1.0`** — Interface Material 3 Tonal + Liquid Glass, barra inferior flutuante, modo tela cheia, painel deslizável com escala automática, seletor de cor personalizado, persistência no `localStorage`, modal de zoom com gestos, prévia real de PDF (`jsPDF` com Vertical/Horizontal), prévia SVG/PNG com downloads separados e correção definitiva da faixa diagonal inferior no PNG.
-- **`v1.0.0`** *(25/08/2026)* — Versão inicial do Gerador de Crachá Profissional para Blogger (`index-antigo.html`).
-
----
-
 ## 📄 Licença
 Distribuído sob a licença presente em [`LICENSE`](./LICENSE).
