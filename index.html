@@ -3395,7 +3395,10 @@
           originalColor = (input.value || '').toLowerCase();
           const [h, s, l] = hexToHsl(input.value);
           hEl.value = h; sEl.value = s; lEl.value = l;
-          syncFromSliders();
+          prevEl.style.background = input.value;
+          hexEl.value = (input.value || '').toUpperCase();
+          sEl.style.background = `linear-gradient(to right, hsl(${h},0%,50%), hsl(${h},100%,50%))`;
+          lEl.style.background = `linear-gradient(to right, #000, hsl(${h},${s}%,50%), #fff)`;
           modal.classList.add('active');
         };
 
