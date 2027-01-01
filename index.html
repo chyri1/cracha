@@ -1466,6 +1466,9 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
+      #cracha-app .cracha-topbar.side-menu-open .topbar-title-prefix {
+        display: none;
+      }
     }
 
     @media (max-width: 360px) {
@@ -2306,11 +2309,14 @@
 
         setViewSide: function (mode, btn, fromRestore) {
           const sw = root.querySelector('.cracha-side-switch');
+          const topbar = root.querySelector('.cracha-topbar');
           if (!fromRestore && sw && btn && btn.classList.contains('active') && !sw.classList.contains('side-open')) {
             sw.classList.add('side-open');
+            if (topbar) topbar.classList.add('side-menu-open');
             return;
           }
           if (sw) sw.classList.remove('side-open');
+          if (topbar) topbar.classList.remove('side-menu-open');
           root.querySelectorAll('.cracha-side-btn').forEach(b => b.classList.remove('active'));
           if (btn) btn.classList.add('active');
           const display = document.getElementById('badges-display');
@@ -3292,6 +3298,8 @@
         const sw = root.querySelector('.cracha-side-switch.side-open');
         if (sw && !sw.contains(e.target)) {
           sw.classList.remove('side-open');
+          const topbar = root.querySelector('.cracha-topbar');
+          if (topbar) topbar.classList.remove('side-menu-open');
         }
       });
 
