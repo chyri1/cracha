@@ -2,7 +2,7 @@
 
 Gerador de crachás no padrão **ISO 7810 ID-1** (`53,98mm × 85,60mm`), desenvolvido em HTML, CSS e JavaScript puro para funcionar diretamente no **Blogger** ou no navegador.
 
-> **Versão atual:** `v1.1.0` • **Demo / Site:** [chyri.com.br](https://www.chyri.com.br/)
+> **Demo online:** [chyri.com.br/p/cracha.html](https://www.chyri.com.br/p/cracha.html)
 
 ---
 
