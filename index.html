@@ -29,7 +29,7 @@
       --logo-text-size: 6.2pt;
       --back-logo-text-size: 5.5pt;
       --font-family: Arial, Helvetica, sans-serif;
-      --zoom-scale: 1.4;
+      --zoom-scale: 1;
 
       /* Novos Padrões de Posicionamento e Deslocamento */
       --front-logo-y: 9px;
@@ -2217,7 +2217,7 @@
   <script>
     (function () {
       const root = document.getElementById('cracha-app');
-      let currentZoom = 1.4;
+      let currentZoom = 1.0;
 
       // NAVEGAÇÃO ENTRE ABAS
       window.crachaApp = {
@@ -3728,6 +3728,7 @@
             if (clonedDisplay) {
               clonedDisplay.classList.remove('view-front-only', 'view-back-only', 'side-animating');
               clonedDisplay.style.transform = 'none';
+              clonedDisplay.style.padding = '8px 10px';
               clonedDisplay.querySelectorAll('.badge-container').forEach(c => c.style.display = 'flex');
             }
             const scope = clonedDoc.getElementById(targetEl.id) || clonedDoc;
